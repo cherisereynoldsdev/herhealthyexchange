@@ -1283,6 +1283,15 @@ const toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("on");cle
 
 $("mpick").innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${m.n}: ${m.t}</option>`).join('');
 let mi=store.get("month",0);$("mpick").value=mi;let di=store.get("day",1);let ji=store.get("join",1);
+/* Members see the real day; only Cherise (admin) sees the preview controls.
+   Admin is on by default in the Claude preview, and on the live site after opening it once with ?admin=1 (?admin=0 turns it off). */
+const ADMIN=(()=>{const q=new URLSearchParams(location.search).get("admin");if(q!==null)store.set("admin",q!=="0");const h=location.hostname,live=/herhealthyexchange\.co\.za$|github\.io$/.test(h);return store.get("admin",!live)})();
+if(!ADMIN){const ad=document.querySelector(".admin");if(ad)ad.style.display="none";
+ const now=new Date();now.setHours(0,0,0,0);const ML=[31,28,31,30,31,30,31,31,30,31,30,31];
+ let first=store.get("first",null);if(!first){first=now.getTime();store.set("first",first)}const fd=new Date(first);
+ if(now>=new Date(2027,0,1)){mi=now.getMonth();di=now.getDate();const same=fd.getFullYear()===now.getFullYear();ji=same&&fd.getMonth()===mi?fd.getDate():1;store.set("since",same?fd.getMonth():0)}
+ else{let d=Math.max(0,Math.round((now-fd)/864e5)),m=0;while(m<11&&d>=ML[m]){d-=ML[m];m++}mi=m;di=d+1;ji=1;store.set("since",0)}
+ store.set("month",mi);store.set("day",di);store.set("join",ji)}
 
 
 const P="var(--p)",A="var(--a)",SOIL="#9B7653",DK="#5b4636";
