@@ -495,7 +495,7 @@ button.gt{border:0;background:none;padding:0;font:inherit;cursor:pointer}
 .tour.atTop{justify-content:flex-start;padding-top:min(250px,60vw)}
 .tcard{pointer-events:auto;max-width:398px;width:100%;margin:0 auto;background:var(--card);border-radius:28px;padding:22px 20px 16px;text-align:center;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);animation:tIn .35s ease}
 @keyframes tIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.tico{width:72px;height:72px;margin:-56px auto 10px;border-radius:22px;background:var(--p);color:#fff;display:grid;place-items:center;font-size:36px;box-shadow:0 12px 24px -12px rgba(0,0,0,.5);border:4px solid var(--card)}
+.tico{width:72px;height:72px;margin:-56px auto 10px;border-radius:22px;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px -12px rgba(0,0,0,.5);border:4px solid var(--card);overflow:hidden}.tico svg{width:38px;height:38px}.tico.img{background:var(--card)}.tico.img img{width:100%;height:100%;object-fit:contain;padding:6px}
 .tcard h2{font-size:24px;margin:0 0 6px}
 .tcard p{margin:0 auto;max-width:320px;font-size:16px;line-height:1.5;color:var(--ink)}
 .tdots{display:flex;justify-content:center;gap:6px;margin:16px 0 14px}
@@ -1814,25 +1814,25 @@ $("wform").addEventListener("submit",e=>{e.preventDefault();const v=$("wname").v
  const n=v.charAt(0).toUpperCase()+v.slice(1);store.set("name",n);$("welcome").classList.remove("on");render();if(!store.get("tourDone",false))setTimeout(tourStart,350);else toast("Welcome, "+n+"! You belong here.")});
 $("resetW").addEventListener("click",showW);
 const TOUR=[
- {i:"💛",t:n=>`Welcome, ${n}!`,x:"Here's a quick look around your new app. It takes about a minute."},
- {i:"☀️",tab:"home",t:()=>"My Day",x:"Your daily home: a Bible verse, a mindset, one small action and one minute to fill your cup. There's no falling behind here. Do all three each day, so your growth picture can grow 🌱"},
- {i:"☕",el:"#fcup",t:()=>"Fill your cup",x:"One quiet minute, just for you. Press and hold the cup and breathe, and watch it fill. Every month brings a new tea flavour and a new exchange: breathe in New, breathe out Old. Breathe in Love, breathe out Doubt. That's your healthy exchange 💛"},
- {i:"🌷",el:'section[aria-labelledby="chh"]',t:()=>"Your monthly challenge",x:"Every month is brand new: a new theme, new colours and a new picture that grows as you show up. A flower, a butterfly, a pearl necklace… Plus a new letter to write to future you, and a new tea in your cup with a new exchange. There's always something new to look forward to."},
- {i:"💌",el:'section[aria-labelledby="lth"]',t:()=>"A letter to future you",x:"Once a month, write a letter to yourself. It stays sealed and opens on the last day of the month, so you can see how much you've grown."},
- {i:"🌱",tab:"grow",t:()=>"Grow",x:"Four short tips every day: a little motivation, nutrition, a weight fact and a life skill."},
- {i:"📸",tabIdx:2,t:()=>"Know Your Plate",x:"Coming soon: scan your food with your camera and see its calories."},
- {i:"🥗",tab:"nourish",t:()=>"Move & Nourish",x:"Your water tracker, your weekly meal plan with easy recipes, and workouts with pictures that show you how."},
- {i:"💬",tab:"comm",t:()=>"Women's Community",x:"The heart of the app. Join Today's Fun Drop, share anything you like, and cheer each other on."},
- {i:"🔔",top:1,t:()=>"Your corner",x:"Tap the heart at the top for your name, photo and keepsakes. The bell shows your messages."},
- {i:"🌸",t:()=>"You're all set!",x:"One small exchange at a time. We're so glad you're here."}];
+ {img:"assets/mark.png",t:n=>`Welcome, ${n}!`,x:"Here's a quick look around your new app. It takes about a minute."},
+ {img:"assets/tabs/myday.png",tab:"home",t:()=>"My Day",x:"Your daily home: a Bible verse, a mindset, one small action and one minute to fill your cup. There's no falling behind here. Do all three each day, so your growth picture can grow."},
+ {img:"assets/cup.png",el:"#fcup",t:()=>"Fill your cup",x:"One quiet minute, just for you. Press and hold the cup and breathe, and watch it fill. Every month brings a new tea flavour and a new exchange: breathe in New, breathe out Old. Breathe in Love, breathe out Doubt. That's your healthy exchange."},
+ {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.4 1-3.8 0-4.8-1 1-0 2.4 0 4.8zM14.2 9c2.4 0 3.8 1 4.8 0-1-1-2.4 0-4.8 0zM9.8 9c-2.4 0-3.8-1-4.8 0 1 1 2.4 0 4.8 0zM12 11.2v10M12 17c-2-2.5-4.5-2.5-5.5-2 .5 2 3 3 5.5 2zM12 15.5c2-2.5 4.5-2.5 5.5-2-.5 2-3 3-5.5 2z"/></svg>',el:'section[aria-labelledby="chh"]',t:()=>"Your monthly challenge",x:"Every month is brand new: a new theme, new colours and a new picture that grows as you show up. A flower, a butterfly, a pearl necklace… Plus a new letter to write to future you, and a new tea in your cup with a new exchange. There's always something new to look forward to."},
+ {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/><path d="M12 16.2c-.9-.7-1.8-1.3-1.8-2.1a1 1 0 0 1 1.8-.6 1 1 0 0 1 1.8.6c0 .8-.9 1.4-1.8 2.1z"/></svg>',el:'section[aria-labelledby="lth"]',t:()=>"A letter to future you",x:"Once a month, write a letter to yourself. It stays sealed and opens on the last day of the month, so you can see how much you've grown."},
+ {img:"assets/tabs/grow.png",tab:"grow",t:()=>"Grow",x:"Four short tips every day: a little motivation, nutrition, a weight fact and a life skill."},
+ {img:"assets/tabs/plate.png?v=2",tabIdx:2,t:()=>"Know Your Plate",x:"Coming soon: scan your food with your camera and see its calories."},
+ {img:"assets/tabs/nourish.png",tab:"nourish",t:()=>"Move & Nourish",x:"Your water tracker, your weekly meal plan with easy recipes, and workouts with pictures that show you how."},
+ {img:"assets/tabs/comm.png",tab:"comm",t:()=>"Women's Community",x:"The heart of the app. Join Today's Fun Drop, share anything you like, and cheer each other on."},
+ {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',top:1,t:()=>"Your corner",x:"Tap the heart at the top for your name, photo and keepsakes. The bell shows your messages."},
+ {img:"assets/mark.png",t:()=>"You're all set!",x:"One small exchange at a time. We're so glad you're here."}];
 let tStep=0;
 function tourShow(){const S=TOUR[tStep],nm=store.get("name","")||"friend";
  const tabs=[...document.querySelectorAll(".tab")],spot=S.tab?tabs.find(b=>b.dataset.v===S.tab):(S.tabIdx!=null?tabs[S.tabIdx]:null);tabs.forEach(b=>b.classList.toggle("tspot",b===spot));
  document.querySelectorAll(".tlift").forEach(x=>x.classList.remove("tlift"));const el=S.el&&document.querySelector(S.el);if(el){el.classList.add("tlift");window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-16)}else window.scrollTo(0,0);
  document.body.classList.toggle("tTop",!!S.top);$("tour").classList.toggle("atTop",!!S.top);
- $("tIco").textContent=S.i;$("tourT").textContent=S.t(nm);$("tTxt").textContent=S.x;
+ {const ic=$("tIco");ic.classList.toggle("img",!!S.img);ic.innerHTML=S.img?`<img src="${S.img}" alt="">`:S.svg}$("tourT").textContent=S.t(nm);$("tTxt").textContent=S.x;
  $("tDots").innerHTML=TOUR.map((_,i)=>`<i class="${i===tStep?"on":""}"></i>`).join("");
- const last=tStep===TOUR.length-1;$("tNext").textContent=last?"Let's begin 💛":tStep===0?"Show me":"Next";$("tSkip").hidden=last;
+ const last=tStep===TOUR.length-1;$("tNext").textContent=last?"Let's begin":tStep===0?"Show me":"Next";$("tSkip").hidden=last;
  $("tCard").style.animation="none";void $("tCard").offsetWidth;$("tCard").style.animation="";
  const a=$("tArrow"),tb=spot;
  if(tb){const r=tb.getBoundingClientRect();a.style.left=(r.left+r.width/2)+"px";a.classList.remove("up");a.textContent="↓";a.style.top="";a.style.display="block"}
