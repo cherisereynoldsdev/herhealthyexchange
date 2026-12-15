@@ -2065,7 +2065,7 @@ function wRestGo(sec,label){wRestStop();let t=sec;$("wRest").hidden=false;const 
 function renderWork(){
  const first=new Date(2027,mi,mi===0?4:1),date=new Date(2027,mi,first.getDate()+di-1),today=(date.getDay()+6)%7;
  if(wSel<0){wSel=1;for(let i=0;i<WDAYS.length;i++){if(!wDone(i+1)){wSel=i+1;break}}}
- $("wDays").innerHTML=`<button class="wd how${wSel===0?' on':''}" data-w="0" role="tab" aria-selected="${wSel===0}">How to<b>30</b></button>`+WDAYS.map((d,i)=>{const dn=wDone(i+1);return `<button class="wd${wSel===i+1?' on':''}${dn?' dn':''}" data-w="${i+1}" role="tab" aria-selected="${wSel===i+1}">Day<b>${i+1}</b></button>`}).join('');
+ $("wDays").innerHTML=`<button class="wd how${wSel===0?' on':''}" data-w="0" role="tab" aria-selected="${wSel===0}">The<b>Moves</b></button>`+WDAYS.map((d,i)=>{const dn=wDone(i+1);return `<button class="wd${wSel===i+1?' on':''}${dn?' dn':''}" data-w="${i+1}" role="tab" aria-selected="${wSel===i+1}">Day<b>${i+1}</b></button>`}).join('');
  const L=WLV[wLvl()];
  $("wLv").hidden=wSel===0;$("wLv").innerHTML=WLV.map((v,i)=>`<button role="radio" aria-checked="${i===wLvl()}" class="${i===wLvl()?"on":""}" data-lv="${i}">${v.n}<small>${v.r} rounds · ${v.min}</small></button>`).join('');
  if(wSel===0){
