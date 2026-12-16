@@ -720,6 +720,11 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .dbrt{flex:1;min-width:0}.dbrt b{display:block;font-size:16px}.dbrt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.dbchev{color:var(--mute);transition:transform .2s}.dbrow[open] .dbchev{transform:rotate(180deg)}.dbmore{padding:0 14px 14px}.dbmore .dbimg{margin-bottom:6px}
 .hlift{margin:4px 0 10px 18px;border-left:3px solid var(--a,#F2A28E);background:#FFF6F2;border-radius:0 16px 16px 0;padding:10px 14px}.hlift>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hlift b{font-size:15px;color:var(--p)}.hlift span{font-size:12.5px;color:var(--mute)}.hlift ol{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:3px;font-size:15px}.hlift li i{font-style:normal;font-weight:700;font-size:12.5px;background:#fff;border-radius:8px;padding:1px 7px;margin-right:8px;color:var(--ink,#2a3a34)}.hlift small{display:block;font-size:12.5px;color:var(--mute)}
 .merow:has(+.mestrip:not([hidden])){border-bottom:0;padding-bottom:6px}.mestrip{border-bottom:1px solid var(--line)}.mestrip:last-child{border-bottom:0}.mestrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px 56px;cursor:pointer;scrollbar-width:none}.mestrip::-webkit-scrollbar{display:none}.mestrip[hidden]{display:none}.mestrip .gt{width:64px;cursor:pointer}.mestrip .gt b{font-size:11.5px;margin-top:3px}.mestrip .gt span{display:none}.mestrip .gp{border-radius:12px}.mestrip .gt.now .gp{outline-width:2px;outline-offset:-2px}
+.welcome.founder{z-index:21;padding-top:30px}.fpic{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 12px 28px -14px rgba(0,0,0,.45);flex:none}
+.founder h1{font-size:28px;margin:16px 0 6px}.ftxt{text-align:left;max-width:30em}.welcome .ftxt p{color:var(--ink);font-size:16px;line-height:1.55;margin:0 0 14px}
+.welcome .ftxt .fhope{font-weight:800;color:var(--pt);margin-bottom:8px}.flist{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.flist li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--mute)}.flist b{display:block;color:var(--p);font-size:15.5px;margin-bottom:2px}
+.welcome .ftxt .fend{font-weight:800;text-align:center;color:var(--pt)}.founder .sig{margin-top:4px}.founder .go{width:100%;margin-top:14px;min-height:52px}
 </style>
 </head>
 <body>
@@ -748,6 +753,26 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <button class="btn go" type="submit">Start my journey</button>
   </form>
   <div class="sig">Love, Cherise</div>
+ </section>
+ <section class="welcome founder" id="founder" aria-labelledby="fdh">
+  <img class="fpic" src="assets/cherise.jpg" alt="Cherise, founder of Her Healthy Exchange">
+  <h1 id="fdh">Hi <span id="fdName">friend</span>, I'm Cherise</h1>
+  <div class="ftxt">
+   <p>I made Her Healthy Exchange for the woman who gives so much of herself to everyone else, and is ready to give a little back to herself.</p>
+   <p>Maybe you've started over more times than you can count. Maybe you're tired. Maybe you just want to feel like <i>you</i> again. Wherever you are today, you are not behind. You are right on time.</p>
+   <p class="fhope">Here's what I hope this little app becomes for you:</p>
+   <ul class="flist">
+    <li><b>My Day</b>A quiet moment each morning with God's Word, a thought to carry, one small step and a minute to fill your cup. Because you can't pour from an empty one.</li>
+    <li><b>Grow</b>Gentle wisdom for your body, your food and your life, and a picture that grows as you do, so you can see how far you've come.</li>
+    <li><b>Know Your Plate</b>Food without fear or guilt. Just understanding, one plate at a time.</li>
+    <li><b>Move &amp; Nourish</b>Water, meals and movement that fit your real life, done your way and at your pace.</li>
+    <li><b>Women's Community</b>Women who cheer for you, pray for you and celebrate you. Encouragement, never comparison.</li>
+   </ul>
+   <p>My prayer is that one day you'll look back and hardly recognise the woman who opened this app today. Not because you became someone else, but because you finally made room to become <i>you</i>.</p>
+   <p class="fend">Small exchanges. Every day. I'm so glad you're here.</p>
+  </div>
+  <div class="sig">Love, Cherise</div>
+  <button class="btn go" id="fdGo">Show me around</button>
  </section>
  <header class="top slim">
   <div class="ly lv"></div><div class="ly lvs"></div>
@@ -857,6 +882,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <div class="merow st"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='8' r='4'/><path d='M4.5 20.5a7.5 7.5 0 0 1 15 0'/></svg></span><span><b>My name</b><small id="meName"></small></span><button class="mini" id="meEditName">Edit</button></div>
    <div class="merow st"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='7' width='18' height='13' rx='2.5'/><path d='M8.5 7l1.5-2.5h4L15.5 7'/><circle cx='12' cy='13.5' r='3.5'/></svg></span><span><b>My photo</b><small id="mePhotoTxt">Add a photo of yourself</small></span><label class="mini" for="mePhoto" id="mePhotoBtn">Add</label><input type="file" id="mePhoto" accept="image/*" hidden><button class="mini" id="mePhotoDel" hidden aria-label="Remove photo">✕</button></div>
    <div class="merow st"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z'/><path d='M10 20.5a2 2 0 0 0 4 0'/></svg></span><span><b>Daily reminder</b><small>A gentle nudge to open My Day</small></span><select id="meRem" aria-label="Daily reminder time"><option value="">Off</option><option>06:00</option><option>07:00</option><option>08:00</option><option>12:00</option><option>18:00</option><option>20:00</option></select></div>
+   <button class="merow st mebtn" id="meNote"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z'/></svg></span><span><b>A note from Cherise</b><small>Why I made this app for you</small></span><span class="mego">›</span></button>
    <button class="merow st mebtn" id="meTour"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='8.5'/><path d='M15.5 8.5l-2 5-5 2 2-5z'/></svg></span><span><b>App tour</b><small>A quick look at how the app works</small></span><span class="mego">›</span></button>
    <div class="merow st"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='6' width='18' height='12.5' rx='2'/><path d='M3 10.5h18M7 15h3'/></svg></span><span><b>My subscription</b><small>Monthly membership · managed here once the app launches</small></span></div>
   </section>
@@ -1858,7 +1884,7 @@ render();
 const showW=()=>{$("welcome").classList.add("on");$("wname").value=store.get("name","");window.scrollTo(0,0);setTimeout(()=>$("wname").focus(),50)};
 if(!store.get("name",""))showW();
 $("wform").addEventListener("submit",e=>{e.preventDefault();const v=$("wname").value.trim().replace(/\s+/g," ");if(!v)return;
- const n=v.charAt(0).toUpperCase()+v.slice(1);store.set("name",n);$("welcome").classList.remove("on");render();if(!store.get("tourDone",false))setTimeout(tourStart,350);else toast("Welcome, "+n+"! You belong here.")});
+ const n=v.charAt(0).toUpperCase()+v.slice(1);store.set("name",n);$("welcome").classList.remove("on");render();if(!store.get("founderSeen",false)){showFounder()}else if(!store.get("tourDone",false))setTimeout(tourStart,350);else toast("Welcome, "+n+"! You belong here.")});
 $("resetW").addEventListener("click",showW);
 const TOUR=[
  {img:"assets/mark.png",t:n=>`Welcome, ${n}!`,x:"Here's a quick look around your new app. It takes about a minute."},
@@ -1886,6 +1912,9 @@ function tourShow(){const S=TOUR[tStep],nm=store.get("name","")||"friend";{const
  else if(S.top){const r=$("avatar").getBoundingClientRect();a.style.left=(r.left+r.width/2)+"px";a.classList.add("up");a.textContent="↑";a.style.top=(r.bottom+6)+"px";a.style.display="block"}
  else a.style.display="none";
  $("tNext").focus()}
+function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("founder").classList.add("on");$("founder").scrollTop=0}
+$("meNote").addEventListener("click",showFounder);
+$("fdGo").addEventListener("click",()=>{store.set("founderSeen",true);$("founder").classList.remove("on");if(!store.get("tourDone",false))setTimeout(tourStart,250)});
 function tourStart(){show("home");window.scrollTo(0,0);tStep=0;document.body.classList.add("touring");$("tour").hidden=false;$("tDim").hidden=false;tourShow()}
 function tourEnd(){document.querySelectorAll(".tlift").forEach(x=>x.classList.remove("tlift"));window.scrollTo(0,0);store.set("tourDone",true);$("tour").hidden=true;$("tDim").hidden=true;$("tArrow").style.display="none";document.body.classList.remove("touring","tTop");document.querySelectorAll(".tab").forEach(b=>b.classList.remove("tspot"))}
 $("tNext").addEventListener("click",()=>{if(tStep>=TOUR.length-1){tourEnd();return}tStep++;tourShow()});
