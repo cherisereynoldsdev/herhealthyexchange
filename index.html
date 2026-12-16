@@ -719,6 +719,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .dbth{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none}.dbthp{display:grid;place-items:center;background:var(--soft);color:var(--p)}.dbthp .ico{width:26px;height:26px}
 .dbrt{flex:1;min-width:0}.dbrt b{display:block;font-size:16px}.dbrt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.dbchev{color:var(--mute);transition:transform .2s}.dbrow[open] .dbchev{transform:rotate(180deg)}.dbmore{padding:0 14px 14px}.dbmore .dbimg{margin-bottom:6px}
 .hlift{margin:4px 0 10px 18px;border-left:3px solid var(--a,#F2A28E);background:#FFF6F2;border-radius:0 16px 16px 0;padding:10px 14px}.hlift>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hlift b{font-size:15px;color:var(--p)}.hlift span{font-size:12.5px;color:var(--mute)}.hlift ol{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:3px;font-size:15px}.hlift li i{font-style:normal;font-weight:700;font-size:12.5px;background:#fff;border-radius:8px;padding:1px 7px;margin-right:8px;color:var(--ink,#2a3a34)}.hlift small{display:block;font-size:12.5px;color:var(--mute)}
+.merow:has(+.mestrip:not([hidden])){border-bottom:0;padding-bottom:6px}.mestrip{border-bottom:1px solid var(--line)}.mestrip:last-child{border-bottom:0}.mestrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px 56px;cursor:pointer;scrollbar-width:none}.mestrip::-webkit-scrollbar{display:none}.mestrip[hidden]{display:none}.mestrip .gt{width:64px;cursor:pointer}.mestrip .gt b{font-size:11.5px;margin-top:3px}.mestrip .gt span{display:none}.mestrip .gp{border-radius:12px}.mestrip .gt.now .gp{outline-width:2px;outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -863,7 +864,9 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
   <section class="card">
    <div class="lab">My keepsakes</div>
    <button class="merow" data-go="mgh"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='9' r='2.2'/><path d='M12 6.8c0-2.4 1-3.8 0-4.8-1 1 0 2.4 0 4.8zM14.2 9c2.4 0 3.8 1 4.8 0-1-1-2.4 0-4.8 0zM9.8 9c-2.4 0-3.8-1-4.8 0 1 1 2.4 0 4.8 0zM12 11.2v10M12 17c-2-2.5-4.5-2.5-5.5-2 .5 2 3 3 5.5 2zM12 15.5c2-2.5 4.5-2.5 5.5-2-.5 2-3 3-5.5 2z'/></svg></span><span><b>My growth</b><small>Your monthly pictures</small></span><span class="chev">›</span></button>
+   <div class="mestrip" data-go="mgh" id="meGal" role="button" aria-label="Open my growth"></div>
    <button class="merow" data-go="mlh"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5.5' width='18' height='13' rx='2'/><path d='M3.5 7l8.5 6 8.5-6'/></svg></span><span><b>My letters</b><small>Letters to future me</small></span><span class="chev">›</span></button>
+   <div class="mestrip" data-go="mlh" id="meLt" role="button" aria-label="Open my letters"></div>
   </section>
   <p class="note">Her Healthy Exchange · made with love for women</p>
  </main>
@@ -1836,6 +1839,11 @@ function render(){setTimeout(()=>{updBell();if(!$("v-comm").hidden)renderComm()}
   const s2=i===mi?sealed:true,op=i<mi||(i===mi&&sealed&&lastDay),txt=i===mi?LT:(store.get("m"+i+"lt","")||LSAMPLE);
   if(i===mi&&!sealed)return `<div class="gt lt"><div class="gp" style="--p:${m.p}"><div class="mini-env" style="opacity:.4"></div></div><b>${m.n}</b><span>Not written yet</span></div>`;
   return `<button class="gt lt${op?' opened':''}${i===mi?' now':''}" data-lm="${op?i:''}" style="--p:${m.p}"><div class="gp"><div class="mini-env">${op?'<span class="pp"><i></i></span>':""}</div></div><b>${m.n}</b><span>${op?"Tap to read":"Sealed"}</span></button>`}).join('');
+ {const pick=g=>[...$(g).querySelectorAll(".gt:not(.lock)")].map(e=>e.outerHTML).join("");
+  $("meGal").innerHTML=pick("gal").replace(/(id="|url\(#|href="#)t(\d)/g,"$1me$2");
+  $("meLt").innerHTML=pick("lgal").replace(/data-lm="[^"]*"/g,"").replace(/<button/g,"<div").replace(/<\/button>/g,"</div>");
+  $("meGal").hidden=!$("meGal").children.length;$("meLt").hidden=!$("meLt").children.length;
+  const n=$("meGal").querySelector(".now");if(n)$("meGal").scrollLeft=n.offsetLeft-40}
  $("gst").textContent=GW.stages[pr>=1?5:Math.min(4,Math.floor(pr*5))];
  $("cpick").max=goal;$("cpick").value=Math.min(prog,goal);$("cval").textContent=Math.min(prog,goal);
  const G=jd?jd.grow:GROW[di<=GROW.length?di-1:(di-1)%7];
