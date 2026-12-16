@@ -772,7 +772,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <p class="fend">Small exchanges. Every day. I'm so glad you're here.</p>
   </div>
   <div class="sig">Love, Cherise</div>
-  <button class="btn go" id="fdGo">Show me around</button>
+  <button class="btn go" id="fdGo">Take me on an app tour</button>
  </section>
  <header class="top slim">
   <div class="ly lv"></div><div class="ly lvs"></div>
@@ -1914,7 +1914,7 @@ function tourShow(){const S=TOUR[tStep],nm=store.get("name","")||"friend";{const
  $("tNext").focus()}
 function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("founder").classList.add("on");$("founder").scrollTop=0}
 $("meNote").addEventListener("click",showFounder);
-$("fdGo").addEventListener("click",()=>{store.set("founderSeen",true);$("founder").classList.remove("on");if(!store.get("tourDone",false))setTimeout(tourStart,250)});
+$("fdGo").addEventListener("click",()=>{store.set("founderSeen",true);$("founder").classList.remove("on");setTimeout(tourStart,250)});
 function tourStart(){show("home");window.scrollTo(0,0);tStep=0;document.body.classList.add("touring");$("tour").hidden=false;$("tDim").hidden=false;tourShow()}
 function tourEnd(){document.querySelectorAll(".tlift").forEach(x=>x.classList.remove("tlift"));window.scrollTo(0,0);store.set("tourDone",true);$("tour").hidden=true;$("tDim").hidden=true;$("tArrow").style.display="none";document.body.classList.remove("touring","tTop");document.querySelectorAll(".tab").forEach(b=>b.classList.remove("tspot"))}
 $("tNext").addEventListener("click",()=>{if(tStep>=TOUR.length-1){tourEnd();return}tStep++;tourShow()});
