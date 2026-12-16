@@ -1912,7 +1912,7 @@ function tourShow(){const S=TOUR[tStep],nm=store.get("name","")||"friend";{const
  else if(S.top){const r=$("avatar").getBoundingClientRect();a.style.left=(r.left+r.width/2)+"px";a.classList.add("up");a.textContent="↑";a.style.top=(r.bottom+6)+"px";a.style.display="block"}
  else a.style.display="none";
  $("tNext").focus()}
-function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("founder").classList.add("on");$("founder").scrollTop=0}
+function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("founder").classList.add("on");$("founder").scrollTop=0;$("founder").scrollIntoView({block:"start"})}
 $("meNote").addEventListener("click",showFounder);
 $("fdGo").addEventListener("click",()=>{store.set("founderSeen",true);$("founder").classList.remove("on");setTimeout(tourStart,250)});
 function tourStart(){show("home");window.scrollTo(0,0);tStep=0;document.body.classList.add("touring");$("tour").hidden=false;$("tDim").hidden=false;tourShow()}
