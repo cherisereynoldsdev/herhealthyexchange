@@ -714,6 +714,10 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .phone{min-height:700px}
 .note{font-size:12.5px;color:var(--mute);text-align:center;margin:-4px 0 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.dblvl{margin:18px 0 6px}.dblh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.dblh h3{margin:0;font-size:20px}.dblh span{font-size:13px;color:var(--mute)}.dblvl>p{margin:2px 0 10px;color:var(--mute);font-size:14px}
+.dbrow{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:8px;overflow:hidden}.dbrow summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}.dbrow summary::-webkit-details-marker{display:none}
+.dbth{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none}.dbthp{display:grid;place-items:center;background:var(--soft);color:var(--p)}.dbthp .ico{width:26px;height:26px}
+.dbrt{flex:1;min-width:0}.dbrt b{display:block;font-size:16px}.dbrt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.dbchev{color:var(--mute);transition:transform .2s}.dbrow[open] .dbchev{transform:rotate(180deg)}.dbmore{padding:0 14px 14px}.dbmore .dbimg{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -2271,11 +2275,12 @@ const dbKey=(w,d)=>`db${w}d${d}`,dbDn=(w,d)=>store.get(dbKey(w,d),[]).length>=DB
 const dbStars=l=>`<span class="dbst" aria-label="Level ${l} of 3">${[1,2,3].map(i=>`<i class="${i<=l?"on":""}"></i>`).join("")}</span>`;
 const dbLv=l=>["","Beginner","Intermediate","Advanced"][l];
 const dbPic=m=>DBIMG[m[0]]?`<img src="assets/db/${m[0]}.jpg" alt="${esc(m[1])}" class="dbimg" data-dbz="${m[0]}">`:`<div class="dbimg dbph"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11'/></svg><span>Photo coming soon</span></div>`;
-function dbCard(m){return `<article class="dbcard"><div class="dbch">${esc(m[1])}</div><div class="dblv">${dbLv(m[3])} ${dbStars(m[3])}</div>${dbPic(m)}<ul class="dbcues">${m[8].map(c=>`<li>${esc(c)}</li>`).join("")}</ul><div class="dbstats"><div><svg class='ico' viewBox='0 0 24 24'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg><small>Duration</small><b>${m[6]} min</b></div><div><svg class='ico' viewBox='0 0 24 24'><path d='M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3'/></svg><small>Reps</small><b>${esc(m[4])}</b></div><div><svg class='ico' viewBox='0 0 24 24'><path d='M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11'/></svg><small>Sets</small><b>${m[5]}</b></div></div><p class="dbben"><b>Benefit:</b> ${esc(m[7])}</p></article>`}
+function dbCard(m){return `<details class="dbrow"><summary>${DBIMG[m[0]]?`<img class="dbth" src="assets/db/${m[0]}.jpg" alt="">`:`<span class="dbth dbthp"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11'/></svg></span>`}<span class="dbrt"><b>${esc(m[1])}</b><small>${m[5]} sets × ${esc(m[4]).replace(/ (each.*)$/," reps $1").replace(/^([^a-z]*)$/,"$1 reps")}</small></span><svg class="ico dbchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="dbmore">${dbPic(m)}<ul class="dbcues">${m[8].map(c=>`<li>${esc(c)}</li>`).join("")}</ul><p class="dbben"><b>Benefit:</b> ${esc(m[7])}</p></div></details>`}
+const DBLVS=[[1,"Beginner","Start here. Simple moves to learn good form."],[2,"Intermediate","Your next step, once the beginner moves feel easy."],[3,"Advanced","For when you're feeling strong and steady."]];
 function renderDb(){
  document.querySelectorAll("#dbTabs .wd").forEach(b=>{const on=b.dataset.dt===dbTab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
  if(dbTab==="moves"){const list=DBM.filter(m=>dbArea==="all"||m[2]===dbArea);
-  $("dbBody").innerHTML=`<div class="dbchips">${[["all","All"],...Object.entries(DBA)].map(a=>`<button class="${dbArea===a[0]?"on":""}" data-da="${a[0]}">${a[1]}</button>`).join("")}</div><p class="note" style="text-align:left">${list.length} moves. Tap a photo to see it bigger.</p><div class="dbgrid">${list.map(dbCard).join("")}</div>`;return}
+  $("dbBody").innerHTML=`<div class="dbchips">${[["all","All"],...Object.entries(DBA)].map(a=>`<button class="${dbArea===a[0]?"on":""}" data-da="${a[0]}">${a[1]}</button>`).join("")}</div><p class="note" style="text-align:left">Tap a move to see how to do it.</p>${DBLVS.map(([l,t,d])=>{const g=list.filter(m=>m[3]===l);return g.length?`<section class="dblvl"><div class="dblh"><h3>${t}</h3><span>${g.length} move${g.length>1?"s":""}</span></div><p>${d}</p>${g.map(dbCard).join("")}</section>`:""}).join("")}`;return}
  if(dbWk===null){dbWk=0;for(let w=0;w<6;w++){if(!dbWkDone(w)){dbWk=w;break}}dbDay=[0,1,2].find(d=>!dbDn(dbWk,d));if(dbDay===undefined)dbDay=0}
  const P=DBPH[Math.floor(dbWk/2)],D=DBD[dbDay],ids=D[dbWk<2?1:2],done=store.get(dbKey(dbWk,dbDay),[]);
  const wkB=`<div class="wdays hxw">${[0,1,2,3,4,5].map(i=>`<button class="wd${i===dbWk?" on":""}${dbWkDone(i)?" dn":""}" data-dw="${i}">Week<b>${i+1}</b></button>`).join("")}</div>`;
