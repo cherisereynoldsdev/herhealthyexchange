@@ -1970,7 +1970,7 @@ const jrFmt=n=>(Math.round(n*10)/10).toString().replace(/\.0$/,"");
 const jrDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){return d}};
 const jrToday=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 let jrEdit=-1;
-const SCST={1:"assets/scale1.jpg",2:"assets/scale2.jpg",3:"assets/scale3.jpg"};
+const SCST={1:"assets/scale1.jpg",2:"assets/scale2.jpg",3:"assets/scale3.jpg",4:"assets/scale4.jpg"};
 function jrStage(pct,lost,wins){return pct>=100?5:pct>=50?4:pct>=25?3:(lost>0||wins>0)?2:1}
 function jrPhoto(pct,lost,wins,u){const st=jrStage(pct,lost,wins);return `<img class="jrphoto" src="${SCST[st]||"assets/scale.jpg"}" alt="Your scale">
  <div class="jrlbl"><div><b>What I've let go of</b><span>${jrFmt(lost)} ${u}</span></div><div><b>What I've found</b><span>${wins} ${wins===1?"win":"wins"}</span></div></div>`}
