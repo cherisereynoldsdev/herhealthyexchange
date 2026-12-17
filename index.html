@@ -731,6 +731,18 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .lrow{display:flex;align-items:center;gap:12px}.letter .lpic{float:right;width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);margin:0 0 8px 12px;shape-outside:circle()}.letter::after{content:"";display:block;clear:both}
 .setup{border:2px solid var(--p)}.setup h2{font-size:22px;margin:0 0 6px}.setup>p{color:var(--mute);margin:0 0 12px}.sulist{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}.sulist li{font-size:15px;color:var(--mute)}.sulist b{display:block;color:var(--ink)}.setup .go{width:100%;background:var(--p);color:#fff;justify-content:center;min-height:52px}.setup .ghost{width:100%;justify-content:center;margin-top:8px}
 #fcBtn,#fcBtn *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.jr .jrhd{display:flex;align-items:center;justify-content:space-between;gap:8px}.jr h2{margin:0;font-size:22px}.jropt{background:var(--soft);color:var(--pt);font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 10px}.jrsub{color:var(--mute);margin:6px 0 10px;font-size:15px}
+.jrsvg{width:100%;max-width:340px;display:block;margin:0 auto}.jrlbl{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin:-4px 0 10px}.jrlbl b{display:block;font-size:14px;color:var(--pt)}.jrlbl span{font-size:20px;font-weight:800}
+.jrintro p{font-size:15px;color:var(--mute);margin:0 0 10px}.jrintro b{color:var(--ink)}.jrgo{background:var(--p)!important;color:#fff!important;justify-content:center}.jr>div>.jrgo,#jrStart{width:100%}.jrsmall{font-size:13.5px;color:var(--mute);margin:6px 0 10px;text-align:center}
+.jrform[hidden]{display:none}.jrform{display:grid;gap:10px;margin:8px 0}.jrform label{display:grid;gap:4px;font-weight:800;font-size:13.5px;color:var(--pt)}.jrform input,.jrform select{font:16px "Nunito Sans",sans-serif;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%;box-sizing:border-box}
+.jrrow{grid-template-columns:1fr 1fr auto;align-items:end}.jrrow .jrgrow{grid-column:1/3}.jr h3{font-size:17px;margin:18px 0 4px}
+.jrstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.jrstats>div{background:var(--soft);border-radius:14px;padding:8px 4px}.jrstats b{display:block;font-size:19px}.jrstats span{font-size:12.5px;color:var(--mute)}
+.jrbar{grid-column:1/-1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:10px}.jrbar i{display:block;height:100%;background:var(--p);border-radius:99px}
+.jrchips{display:flex;flex-wrap:wrap;gap:6px}.jrchip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font:600 14px "Nunito Sans",sans-serif;color:var(--ink)}
+.jrfound{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.jrwin{display:inline-flex;align-items:center;gap:5px;background:#FCEEF0;border-radius:999px;padding:5px 6px 5px 10px;font-size:14px}.jrwin svg{width:14px;height:14px;fill:#E8879A}.jrwin button{border:0;background:none;font-size:16px;color:var(--mute);padding:0 4px}
+.jrlist{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px}.jrlist li{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:9px 12px}.jrlist li>div{flex:1}.jrlist b{display:block;font-size:14.5px}.jrlist span{font-size:13.5px;color:var(--mute)}.jred,.jrdel{border:0;background:#fff;border-radius:999px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--pt)}
+.jropts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.jrtog{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}.jrtog input{width:20px;height:20px;accent-color:var(--p)}.jropts .ghost{color:var(--pt);border-color:var(--line)}
+.jrex{margin:0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 </style>
 </head>
 <body>
@@ -906,6 +918,12 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <div class="mestrip" data-go="mgh" id="meGal" role="button" aria-label="Open my growth"></div>
    <button class="merow" data-go="mlh"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5.5' width='18' height='13' rx='2'/><path d='M3.5 7l8.5 6 8.5-6'/></svg></span><span><b>My letters</b><small>Letters to future me</small></span><span class="chev">›</span></button>
    <div class="mestrip" data-go="mlh" id="meLt" role="button" aria-label="Open my letters"></div>
+   <button class="merow" id="jrRow"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z'/></svg></span><span><b>My weight journey</b><small id="jrRowS">Optional · what I've let go of and what I've found</small></span><span class="chev">›</span></button>
+  </section>
+  <section class="card jr" id="jrCard" aria-labelledby="jrh">
+   <div class="jrhd"><h2 id="jrh">My weight journey</h2><span class="jropt">Optional</span></div>
+   <p class="jrsub">This part is completely your choice. Fill it in only if you'd like to. Your numbers stay private on your phone.</p>
+   <div id="jrBody"></div>
   </section>
   <p class="note">Her Healthy Exchange · made with love for women</p>
  </main>
@@ -1913,6 +1931,7 @@ const TOUR=[
  {img:"assets/tabs/nourish.png",tab:"nourish",t:()=>"Move & Nourish",x:"Your water tracker, your weekly meal plan with easy recipes, and workouts with pictures that show you how."},
  {img:"assets/tabs/comm.png",tab:"comm",t:()=>"Women's Community",x:"The heart of the app. Join Today's Fun Drop, share anything you like, and cheer each other on."},
  {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',top:1,t:()=>"Your corner",x:"Tap the heart at the top for your name, photo and keepsakes. The bell shows your messages."},
+ {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>',view:"me",el:"#jrCard",t:()=>"Your weight journey",x:"Optional, and completely your choice. If you'd like to, add your weight along the way and watch your scale tip from what you've let go of towards what you've found. It stays private on your phone."},
  {img:"assets/mark.png",t:()=>"You're all set!",x:"One small exchange at a time. We're so glad you're here."}];
 let tStep=0;
 function tourShow(){const S=TOUR[tStep],nm=store.get("name","")||"friend";{const v=S.view||(S.tab==="grow"?"grow":"home");if($("v-"+v).hidden)show(v)}
@@ -1928,6 +1947,59 @@ function tourShow(){const S=TOUR[tStep],nm=store.get("name","")||"friend";{const
  else if(S.top){const r=$("avatar").getBoundingClientRect();a.style.left=(r.left+r.width/2)+"px";a.classList.add("up");a.textContent="↑";a.style.top=(r.bottom+6)+"px";a.style.display="block"}
  else a.style.display="none";
  $("tNext").focus()}
+
+/* ---------- My weight journey ---------- */
+const JRWINS=["More energy","Clothes fit better","Sleeping better","Feeling confident","Feeling stronger","Fewer cravings","Walking further","Happier mood"];
+const jrGet=()=>store.get("jr",null),jrSet=v=>{store.set("jr",v);renderJr()};
+const jrFmt=n=>(Math.round(n*10)/10).toString().replace(/\.0$/,"");
+const jrDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){return d}};
+const jrToday=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+let jrEdit=-1;
+function jrScale(lost,wins,u,hide){const pe=Math.min(Math.floor(lost),24),he=Math.min(wins,24),tilt=Math.max(-12,Math.min(12,Math.min(lost,12)+Math.min(wins,8)*0.75));
+ const pile=(n,cx,kind)=>{let o="";for(let i=0;i<n;i++){const row=Math.floor(i/6),col=i%6,x=cx-25+col*10+(row%2?5:0),y=-8-row*8;o+=kind?`<path transform="translate(${x} ${y}) scale(.42)" d="M0 6C-6 1-10-3-7-7c2-3 6-2 7 1 1-3 5-4 7-1 3 4-1 8-7 13z" fill="${["#E8879A","#F2A99A","#C9637A","#F5C2B5"][i%4]}"/>`:`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.6" fill="${["#9AA5A0","#B9C1BC","#7F8B86","#C9CFCB"][i%4]}"/>`}return o};
+ return `<svg class="jrsvg" viewBox="0 0 300 190" role="img" aria-label="Your journey scale"><rect x="146" y="40" width="8" height="128" rx="3" fill="#B08D57"/><path d="M110 176h80l-10-10h-60z" fill="#B08D57"/><circle cx="150" cy="40" r="9" fill="#C9A66B"/>
+ <g transform="rotate(${tilt} 150 40)"><rect x="40" y="36" width="220" height="7" rx="3.5" fill="#C9A66B"/>
+ <g transform="translate(60 40) rotate(${-tilt})"><path d="M0 0L-30 62M0 0L30 62" stroke="#B08D57" stroke-width="1.6"/><path d="M-38 62h76a38 14 0 0 1-76 0z" fill="#E9E0D2" stroke="#B08D57" stroke-width="1.5"/><g transform="translate(0 64)">${pile(pe,0,0)}</g></g>
+ <g transform="translate(240 40) rotate(${-tilt})"><path d="M0 0L-30 62M0 0L30 62" stroke="#B08D57" stroke-width="1.6"/><path d="M-38 62h76a38 14 0 0 1-76 0z" fill="#E9E0D2" stroke="#B08D57" stroke-width="1.5"/><g transform="translate(0 64)">${pile(he,0,1)}</g></g></g></svg>
+ <div class="jrlbl"><div><b>What I've let go of</b><span>${hide?"Hidden":jrFmt(lost)+" "+u}</span></div><div><b>What I've found</b><span>${wins} ${wins===1?"win":"wins"}</span></div></div>`}
+function renderJr(){const J=jrGet(),B=$("jrBody");if(!B)return;
+ if(!J){$("jrRowS").textContent="Optional · what I've let go of and what I've found";
+  B.innerHTML=`<div class="jrintro"><p class="jrsmall jrex">Example</p>${jrScale(3,3,"kg",false).replace('aria-label="Your journey scale"','aria-label="Example scale"')}
+  <p><b>How it works:</b> a balance scale with two sides. On one side, <b>What I've let go of</b>: a little pebble for every kg you lose. On the other side, <b>What I've found</b>: a heart for every good thing you notice, like more energy or clothes that fit better.</p>
+  <p>Every kg you let go of and every win you add tips your scale towards what you've found.</p></div>
+  <button class="btn jrgo" id="jrStart">Start my weight journey</button><p class="jrsmall">Not for you right now? That's perfectly fine. You can skip this and start any time.</p>
+  <form class="jrform" id="jrSetup" hidden><label>Unit<select id="jrU"><option value="kg">kg</option><option value="lb">lb</option></select></label><label>Starting weight<input id="jrSW" type="number" inputmode="decimal" step="0.1" min="20" max="400" required></label><label>Goal weight<input id="jrGW" type="number" inputmode="decimal" step="0.1" min="20" max="400" required></label><label>Start date<input id="jrSD" type="date" required></label><button class="btn jrgo">Save and begin</button></form>`;
+  $("jrStart").onclick=()=>{$("jrSetup").hidden=false;$("jrStart").hidden=true;$("jrSD").value=jrToday();$("jrSW").focus()};
+  $("jrSetup").onsubmit=e=>{e.preventDefault();const sw=+$("jrSW").value,gw=+$("jrGW").value;if(!(sw>0&&gw>0))return;if(gw>=sw){toast("Your goal weight should be lower than your starting weight.");return}
+   jrSet({u:$("jrU").value,sw,gw,sd:$("jrSD").value,e:[],w:[],hide:false,ms:[]});toast("Your journey has begun. Proud of you!")};return}
+ const u=J.u,E=[...J.e].sort((a,b)=>a.d<b.d?-1:1),cur=E.length?E[E.length-1].w:J.sw,lost=Math.max(0,J.sw-cur),toGo=Math.max(0,cur-J.gw),tot=J.sw-J.gw,pct=Math.max(0,Math.min(100,lost/tot*100)),H=J.hide;
+ $("jrRowS").textContent=H?`${J.w.length} found · numbers hidden`:`${jrFmt(lost)} ${u} let go of · ${J.w.length} found`;
+ B.innerHTML=`${jrScale(lost,J.w.length,u,H)}
+ <div class="jrstats">${H?`<div class="jrbar"><i style="width:${pct}%"></i></div><p class="jrsmall">${Math.round(pct)}% of the way to your goal</p>`:`<div><b>${jrFmt(J.sw)} ${u}</b><span>I started at</span></div><div><b>${jrFmt(toGo)} ${u}</b><span>to go</span></div><div><b>${jrFmt(J.gw)} ${u}</b><span>my goal</span></div></div><div class="jrbar"><i style="width:${pct}%"></i></div>`}${H?"":""}
+ <h3>Add my weight</h3><form class="jrform jrrow" id="jrAdd"><label>Date<input id="jrD" type="date" required></label><label>Weight (${u})<input id="jrW" type="number" inputmode="decimal" step="0.1" min="20" max="400" required></label><button class="btn jrgo">${jrEdit>=0?"Save changes":"Add"}</button></form>
+ <p class="jrsmall">Tip: weigh yourself once a week, on the same day and time, for the truest picture.</p>
+ <h3>Add something I've found</h3><div class="jrchips">${JRWINS.map(w=>`<button class="jrchip" data-win="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+ <form class="jrform jrrow" id="jrWinF"><label class="jrgrow">Or write your own<input id="jrWin" maxlength="60" placeholder="I walked 5 km without stopping"></label><button class="btn jrgo">Add</button></form>
+ ${J.w.length?`<div class="jrfound">${J.w.map((w,i)=>`<span class="jrwin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>${esc(w.t)}<button aria-label="Remove" data-wdel="${i}">×</button></span>`).join("")}</div>`:""}
+ <h3>My journey so far</h3><ol class="jrlist">${[...E].reverse().map(x=>{const i=J.e.indexOf(x),prev=E[E.indexOf(x)-1],pw=prev?prev.w:J.sw,ch=pw-x.w;
+  const msg=ch>0?`${jrFmt(J.sw-x.w)} ${u} let go of so far`:ch<0?"Bodies go up and down. You're still on your way.":"Holding steady. Steady is good.";
+  return `<li><div><b>${jrDate(x.d)}</b><span>${H?"":jrFmt(x.w)+" "+u+" · "}${msg}</span></div><button class="jred" data-jed="${i}">Edit</button><button class="jrdel" data-jdel="${i}" aria-label="Delete">×</button></li>`}).join("")}
+ <li class="jrfirst"><div><b>${jrDate(J.sd)}</b><span>${H?"":jrFmt(J.sw)+" "+u+" · "}The start of my journey</span></div></li></ol>
+ <div class="jropts"><label class="jrtog"><input type="checkbox" id="jrHide" ${H?"checked":""}> Hide my numbers</label><button class="btn ghost sm" id="jrReset">Start over</button></div>`;
+ const ed=jrEdit>=0?J.e[jrEdit]:null;$("jrD").value=ed?ed.d:jrToday();if(ed)$("jrW").value=ed.w;
+ $("jrAdd").onsubmit=e=>{e.preventDefault();const w=+$("jrW").value,d=$("jrD").value;if(!(w>0)||!d)return;const N={...J,e:[...J.e]};if(jrEdit>=0)N.e[jrEdit]={d,w};else N.e.push({d,w});jrEdit=-1;
+  const L=N.sw-[...N.e].sort((a,b)=>a.d<b.d?-1:1).slice(-1)[0].w,ms=[...(N.ms||[])];let say="Saved. Every step counts.";
+  const M=[[1,"Your first "+u+" let go of!"],[5,"5 "+u+" let go of. Look at you!"],[10,"10 "+u+" let go of. Amazing!"],[(N.sw-N.gw)/2,"Halfway there! Keep going."],[N.sw-N.gw,"You reached your goal! So proud of you."]];
+  M.forEach(([v,t],k)=>{if(L>=v&&!ms.includes(k)){ms.push(k);say=t}});N.ms=ms;jrSet(N);toast(say)};
+ B.querySelectorAll("[data-win]").forEach(b=>b.onclick=()=>{jrSet({...J,w:[...J.w,{t:b.dataset.win,d:jrToday()}]});toast("Added to what you've found")});
+ $("jrWinF").onsubmit=e=>{e.preventDefault();const t=$("jrWin").value.trim();if(!t)return;jrSet({...J,w:[...J.w,{t,d:jrToday()}]});toast("Added to what you've found")};
+ B.querySelectorAll("[data-wdel]").forEach(b=>b.onclick=()=>{const w=[...J.w];w.splice(+b.dataset.wdel,1);jrSet({...J,w})});
+ B.querySelectorAll("[data-jdel]").forEach(b=>b.onclick=()=>{const e=[...J.e];e.splice(+b.dataset.jdel,1);jrEdit=-1;jrSet({...J,e})});
+ B.querySelectorAll("[data-jed]").forEach(b=>b.onclick=()=>{jrEdit=+b.dataset.jed;renderJr();$("jrAdd").scrollIntoView({block:"center"})});
+ $("jrHide").onchange=e=>jrSet({...J,hide:e.target.checked});
+ $("jrReset").onclick=()=>{const b=$("jrReset");if(b.dataset.sure){store.set("jr",null);jrEdit=-1;renderJr()}else{b.dataset.sure=1;b.textContent="Tap again to clear everything"}};
+}
+$("jrRow").addEventListener("click",()=>$("jrCard").scrollIntoView({block:"start",behavior:"smooth"}));
 function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("fdGo").textContent=store.get("setupDone",false)?"Take me on an app tour":"Continue my setup";$("founder").classList.add("on");$("founder").scrollTop=0;$("founder").scrollIntoView({block:"start"})}
 function startSetup(){$("suName").textContent=store.get("name","")||"friend";$("meSetup").hidden=false;show("me");setTimeout(()=>$("meSetup").scrollIntoView({block:"start"}),60)}
 function endSetup(tour){store.set("setupDone",true);$("meSetup").hidden=true;show("home");window.scrollTo(0,0);if(tour)setTimeout(tourStart,350)}
@@ -2062,7 +2134,7 @@ $("rSheet").addEventListener("click",e=>{if(e.target.id==="rSheet")$("rSheet").h
 $("segN").addEventListener("click",()=>{$("segN").classList.add("on");$("segM").classList.remove("on");$("segN").setAttribute("aria-selected","true");$("segM").setAttribute("aria-selected","false");$("nourishBody").hidden=false;$("nWeek").hidden=false;$("moveBody").hidden=true;store.set("segSeen",true);document.querySelector(".seg").classList.remove("nudge")});
 $("segM").addEventListener("click",()=>{$("segM").classList.add("on");$("segN").classList.remove("on");$("segM").setAttribute("aria-selected","true");$("segN").setAttribute("aria-selected","false");$("nourishBody").hidden=true;$("moveBody").hidden=false;$("nWeek").hidden=true;store.set("segSeen",true);document.querySelector(".seg").classList.remove("nudge");if(!$("mvWork").hidden)renderWork()});
 
-function renderMe(){
+function renderMe(){renderJr();
  const nm=store.get("name","")||"friend",M=MONTHS[mi],first=new Date(2027,mi,mi===0?4:1),total=new Date(2027,mi+1,0).getDate()-first.getDate()+1;
  const ph=store.get("photo","");
  if(ph){$("mePic").innerHTML=`<img src="${ph}" alt="My photo">`}else{$("mePic").textContent=(nm[0]||"♥").toUpperCase()}
