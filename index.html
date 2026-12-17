@@ -748,6 +748,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 #v-grow section.card[aria-labelledby=lth],#v-grow section.card[aria-labelledby=mlh]{background:var(--lt,color-mix(in srgb,var(--p) 17%,#fff));border-color:color-mix(in srgb,var(--lt,var(--p)) 70%,#888 12%)}
 #v-grow section.card[aria-labelledby=chh],#v-grow section.card[aria-labelledby=mgh],#v-grow section.card[aria-labelledby=lth],#v-grow section.card[aria-labelledby=mlh]{border-width:1.5px;border-style:solid}
 #v-grow section.card[aria-labelledby=lth] .ltc{background:rgba(255,255,255,.7)}
+.kpnote{font-size:13.5px;color:var(--mute);margin:12px 0 0;text-align:center}.kplink{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--pt);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -869,6 +870,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <p class="muted" style="margin:4px 0 0">Every month's picture is kept here, finished or not. Look how far you've come.</p>
    <div class="gal" id="gal"></div>
    <p class="note" id="galNote" style="margin:8px 0 0;text-align:left"></p>
+     <p class="kpnote">Your growth pictures are also kept in <button class="kplink" type="button">My keepsakes</button> on the Me page.</p>
   </section>
   <section class="card" aria-labelledby="lth">
    <img class="ltimg" src="assets/letter.png" alt="">
@@ -889,6 +891,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <h3 id="mlh">Letters to myself</h3>
    <p class="muted" style="margin:4px 0 0">Every month's letter is kept here. Tap an opened one to read it again.</p>
    <div class="gal" id="lgal"></div>
+     <p class="kpnote">Your letters are also kept in <button class="kplink" type="button">My keepsakes</button> on the Me page.</p>
   </section>
   <button class="fnote jrlink" id="jrLink"><span class="jrli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span><b>My weight journey</b><small id="jrLinkS">Optional</small></span><span class="garr"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
   <p class="note">Sample content for the launch preview.</p>
@@ -918,7 +921,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <button class="merow st mebtn" id="meTour"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='8.5'/><path d='M15.5 8.5l-2 5-5 2 2-5z'/></svg></span><span><b>App tour</b><small>A quick look at how the app works</small></span><span class="mego">›</span></button>
    <div class="merow st"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='6' width='18' height='12.5' rx='2'/><path d='M3 10.5h18M7 15h3'/></svg></span><span><b>My subscription</b><small>Monthly membership · managed here once the app launches</small></span></div>
   </section>
-  <section class="card">
+  <section class="card" id="meKeep">
    <div class="lab">My keepsakes</div>
    <button class="merow" data-go="mgh"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='9' r='2.2'/><path d='M12 6.8c0-2.4 1-3.8 0-4.8-1 1 0 2.4 0 4.8zM14.2 9c2.4 0 3.8 1 4.8 0-1-1-2.4 0-4.8 0zM9.8 9c-2.4 0-3.8-1-4.8 0 1 1 2.4 0 4.8 0zM12 11.2v10M12 17c-2-2.5-4.5-2.5-5.5-2 .5 2 3 3 5.5 2zM12 15.5c2-2.5 4.5-2.5 5.5-2-.5 2-3 3-5.5 2z'/></svg></span><span><b>My growth</b><small>Your monthly pictures</small></span><span class="chev">›</span></button>
    <div class="mestrip" data-go="mgh" id="meGal" role="button" aria-label="Open my growth"></div>
@@ -2007,6 +2010,7 @@ function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
  $("jrHide").onchange=e=>jrSet({...J,hide:e.target.checked});
  $("jrReset").onclick=()=>{const b=$("jrReset");if(b.dataset.sure){store.set("jr",null);jrEdit=-1;renderJr()}else{b.dataset.sure=1;b.textContent="Tap again to clear everything"}};
 }
+document.querySelectorAll(".kplink").forEach(b=>b.addEventListener("click",()=>{show("me");setTimeout(()=>$("meKeep").scrollIntoView({block:"start"}),60)}));
 $("jrLink").addEventListener("click",()=>{show("me");setTimeout(()=>$("jrCard").scrollIntoView({block:"start"}),60)});jrLinkT();
 $("jrRow").addEventListener("click",()=>$("jrCard").scrollIntoView({block:"start",behavior:"smooth"}));
 function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("fdGo").textContent=store.get("setupDone",false)?"Take me on an app tour":"Continue my setup";$("founder").classList.add("on");$("founder").scrollTop=0;$("founder").scrollIntoView({block:"start"})}
