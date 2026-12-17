@@ -1941,7 +1941,7 @@ const showW=()=>{$("welcome").classList.add("on");$("wname").value=store.get("na
 if(!store.get("name",""))showW();
 $("wform").addEventListener("submit",e=>{e.preventDefault();const v=$("wname").value.trim().replace(/\s+/g," ");if(!v)return;
  const n=v.charAt(0).toUpperCase()+v.slice(1);store.set("name",n);$("welcome").classList.remove("on");render();if(!store.get("setupDone",false)){startSetup()}else if(!store.get("tourDone",false))setTimeout(tourStart,350);else toast("Welcome, "+n+"! You belong here.")});
-$("resetW").addEventListener("click",showW);
+$("resetW").addEventListener("click",()=>{store.set("setupDone",false);store.set("tourDone",false);store.set("founderSeen",false);showW()});
 const TOUR=[
  {img:"assets/mark.png",t:n=>`Welcome, ${n}!`,x:"Here's a quick look around your new app. It takes about a minute."},
  {img:"assets/tabs/myday.png",tab:"home",t:()=>"My Day",x:"Your daily home: a Bible verse, a mindset, one small action and one minute to fill your cup. There's no falling behind here. Do all three each day, so your growth picture can grow."},
