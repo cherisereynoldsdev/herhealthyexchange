@@ -752,6 +752,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .kpcard.kplink{text-decoration:none}.kpcard{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1.5px dashed color-mix(in srgb,var(--p) 50%,#fff);border-radius:20px;padding:12px 14px;margin:4px 0 14px;cursor:pointer;font:inherit;color:var(--ink)}.kpcard .kpic{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.kpcard .kpic svg{width:22px;height:22px;fill:var(--p)}.kpcard b{display:block;font-size:16px}.kpcard small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:2px}.kpcard .chev{font-size:24px;color:var(--pt)}
 .jrleft{text-align:left;margin:2px 0 8px}
 .jrhow{background:var(--soft);border-radius:14px;padding:10px 12px;margin:0 0 12px}.jrhow p{margin:0;font-size:14px;color:var(--mute);line-height:1.45}.jrhow p+p{margin-top:6px}.jrhow b{color:var(--ink)}
+img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;border-radius:18px;display:block;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -895,7 +896,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <p class="muted" style="margin:4px 0 0">Every month's letter is kept here. Tap an opened one to read it again.</p>
    <div class="gal" id="lgal"></div>
   </section>
-  <button class="fnote jrlink" id="jrLink"><span class="jrli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span><b>My weight journey</b><small id="jrLinkS">Optional</small></span><span class="garr"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+  <button class="fnote jrlink" id="jrLink"><img class="jrli" src="assets/scale.jpg" alt=""><span><b>My weight journey</b><small id="jrLinkS">Optional</small></span><span class="garr"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
   <p class="note">Sample content for the launch preview.</p>
  </main>
 
@@ -932,6 +933,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <button class="merow" id="jrRow"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z'/></svg></span><span><b>My weight journey</b><small id="jrRowS">Optional · what I've let go of and what I've found</small></span><span class="chev">›</span></button>
   </section>
   <section class="card jr" id="jrCard" aria-labelledby="jrh">
+   <img class="jrhero" src="assets/scale.jpg" alt="A balance scale with pebbles on one side and pink hearts on the other">
    <div class="jrhd"><h2 id="jrh">My weight journey</h2><span class="jropt">Optional</span></div>
    <p class="jrsub">This part is completely your choice. Fill it in only if you'd like to. Your numbers stay private on your phone.</p>
    <div id="jrBody"></div>
@@ -1977,7 +1979,7 @@ function jrLinkT(){const J=jrGet(),L=$("jrLinkS");if(!L)return;if(!J){L.innerHTM
  const E=[...J.e].sort((a,b)=>a.d<b.d?-1:1),cur=E.length?E[E.length-1].w:J.sw,lost=Math.max(0,J.sw-cur);L.innerHTML=(`${jrFmt(lost)} ${J.u} let go of · ${J.w.length} found`)+"<br>Tap to add this week's weight"}
 function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
  if(!J){$("jrRowS").textContent="Optional · what I've let go of and what I've found";
-  B.innerHTML=`<div class="jrintro"><p class="jrsmall jrex">Example</p>${jrScale(3,3,"kg",false).replace('aria-label="Your journey scale"','aria-label="Example scale"')}
+  B.innerHTML=`<div class="jrintro">
   <p><b>How it works:</b> a balance scale with two sides. On one side, <b>What I've let go of</b>: a little pebble for every kg you lose. On the other side, <b>What I've found</b>: a heart for every good thing you notice, like more energy or clothes that fit better. You add the hearts yourself by tapping a win once you've started.</p>
   <p>Every kg you let go of and every win you add tips your scale towards what you've found.</p></div>
   <button class="btn jrgo" id="jrStart">Start my weight journey</button><p class="jrsmall">Not for you right now? That's perfectly fine. You can skip this and start any time.</p>
