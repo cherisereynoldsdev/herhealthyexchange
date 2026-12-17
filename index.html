@@ -730,6 +730,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .ib.me{width:60px;height:60px}.ib.me svg{width:20px;height:20px}.ib.me span{font-size:13.5px}header .ib.tb{right:auto!important;left:88px!important}
 .lrow{display:flex;align-items:center;gap:12px}.letter .lpic{float:right;width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);margin:0 0 8px 12px;shape-outside:circle()}.letter::after{content:"";display:block;clear:both}
 .setup{border:2px solid var(--p)}.setup h2{font-size:22px;margin:0 0 6px}.setup>p{color:var(--mute);margin:0 0 12px}.sulist{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}.sulist li{font-size:15px;color:var(--mute)}.sulist b{display:block;color:var(--ink)}.setup .go{width:100%;background:var(--p);color:#fff;justify-content:center;min-height:52px}.setup .ghost{width:100%;justify-content:center;margin-top:8px}
+#fcBtn,#fcBtn *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -1990,8 +1991,9 @@ let cupIv;function cupTick(){if(!cupHold){clearInterval(cupIv);return}const ts=p
   if(d.length===3)countDay();else toast("Your cup is full. Well done for pausing 💛");return}
  }
 function cupStop(){if(!cupHold)return;cupHold=false;clearInterval(cupIv);const b=$("fcBtn");if(b)b.classList.remove("in","hold");const s=$("fcSay");if(s&&cupT>0)s.innerHTML="Paused. Press and hold to keep filling.";}
-let cupWait;$("checks").addEventListener("pointerdown",e=>{const b=e.target.closest("#fcBtn");if(!b||$("fcup").classList.contains("done"))return;clearTimeout(cupWait);cupWait=setTimeout(()=>{cupHold=true;b.classList.add("hold");cupLast=performance.now();clearInterval(cupIv);cupIv=setInterval(cupTick,80)},250)});
-["pointerup","pointercancel","pointerleave"].forEach(t=>$("checks").addEventListener(t,e=>{if(e.target.closest&&e.target.closest("#fcBtn")){clearTimeout(cupWait);cupStop()}}));
+let cupWait;$("checks").addEventListener("pointerdown",e=>{const b=e.target.closest("#fcBtn");if(!b||$("fcup").classList.contains("done"))return;try{b.setPointerCapture(e.pointerId)}catch(_){}clearTimeout(cupWait);cupWait=setTimeout(()=>{cupHold=true;b.classList.add("hold");cupLast=performance.now();clearInterval(cupIv);cupIv=setInterval(cupTick,80)},250)});
+["pointerup","pointercancel"].forEach(t=>$("checks").addEventListener(t,e=>{if(e.target.closest&&e.target.closest("#fcBtn")){clearTimeout(cupWait);cupStop()}}));
+$("checks").addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#fcBtn"))e.preventDefault()});
 $("checks").addEventListener("click",e=>{const c=e.target.closest(".fcclose");if(!c)return;const d=c.closest("details");d.open=false;$("fcup").scrollIntoView({block:"nearest",behavior:"smooth"})});
 $("gsvg").addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("[data-ks]");if(!k)return;const K=KEEP[+k.dataset.ks];toast(`${K[3]}: ${K[4]}`)});
 $("checks").addEventListener("contextmenu",e=>{if(e.target.closest("#fcBtn"))e.preventDefault()});
