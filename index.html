@@ -728,7 +728,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .fnote{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--p);color:#fff;border-radius:22px;padding:14px 16px;margin:0 0 14px;box-shadow:0 12px 24px -12px color-mix(in srgb,var(--p) 80%,#000);cursor:pointer}.fnote img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex:none}.fnote>span:nth-child(2){flex:1}.fnote b{display:block;font-family:"Playfair Display",serif;font-size:21px;line-height:1.15}.fnote small{display:block;font-size:14px;opacity:.92;margin-top:2px}.fnote .garr{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.fnote .garr svg{width:18px;height:18px;stroke:var(--p);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ltc{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:10px 12px;margin:12px 0 4px}.ltc img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}.ltc p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink)}.ltc i{display:block;font-family:Allura,cursive;font-style:normal;font-size:22px;color:var(--pt);margin-top:2px}
 .ib.me{width:60px;height:60px}.ib.me svg{width:20px;height:20px}.ib.me span{font-size:13.5px}header .ib.tb{right:auto!important;left:88px!important}
-.lrow{display:flex;align-items:center;gap:12px}.lpic{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);margin-left:auto;flex:none}
+.lrow{display:flex;align-items:center;gap:12px}.lpic{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);margin-left:auto;flex:none}
 .setup{border:2px solid var(--p)}.setup h2{font-size:22px;margin:0 0 6px}.setup>p{color:var(--mute);margin:0 0 12px}.sulist{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}.sulist li{font-size:15px;color:var(--mute)}.sulist b{display:block;color:var(--ink)}.setup .go{width:100%;background:var(--p);color:#fff;justify-content:center;min-height:52px}.setup .ghost{width:100%;justify-content:center;margin-top:8px}
 </style>
 </head>
@@ -805,7 +805,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <div class="wkline" id="wkline"></div>
    <div class="treat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-7-4-6-1 .5 1.5 3 1 6 1Zm0 0c2-4 7-4 6-1-.5 1.5-3 1-6 1Z"/></svg><div><b>Your treat to yourself this month</b><span id="treatT2"></span><small id="treatP2"></small></div></div>
    <div class="full"><div class="weeks" id="weeks"></div>
-   <div class="row lrow"><button class="btn" id="letterBtn">Read Cherise's letter</button><img class="lpic" src="assets/cherise.jpg?v=2" alt="Cherise"></div></div>
+   <div class="row lrow"><button class="btn" id="letterBtn">Read Cherise's letter</button><img class="lpic" id="lPic" src="assets/cherise.jpg?v=2" alt="Cherise"></div></div>
    <div class="row hrow"><button class="btn ghost sm" id="aboutBtn">About this month</button><button class="btn ghost sm" id="catch2" hidden>Catch up</button></div>
    <div class="letter full" id="letter"></div>
   </section>
@@ -1153,7 +1153,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const LTPIC=Array(12).fill("assets/cherise.jpg?v=2");
+const LTPIC=Array(12).fill("assets/cherise.jpg?v=2");const LBPIC=["assets/cherise_jan.jpg"];
 
 {
 const DAYNAMES=["Soul-Fill Sunday","Mindset Monday","Truthful Tuesday","Grow-Through-It Wednesday","Thrive Thursday","Feel-Good Friday","Self-Care Saturday"];
@@ -1867,7 +1867,7 @@ function render(){setTimeout(()=>{updBell();if(!$("v-comm").hidden)renderComm()}
  $("galNote").textContent=sampled?"Earlier months show sample progress in this preview.":"";
  const LT=store.get(key+"lt",""),sealed=store.get(key+"lts",false),lastDay=di>=total;
  $("lth").textContent=lastDay&&sealed?"Your letter is open":sealed?"Your letter is sealed":"Write to the woman you're becoming";
- $("ltPrompt").textContent=LPROMPT[mi];$("ltPic").src=LTPIC[mi]||LTPIC[0];
+ $("ltPrompt").textContent=LPROMPT[mi];$("ltPic").src=LTPIC[mi]||LTPIC[0];$("lPic").src=LBPIC[mi]||LTPIC[0];
  $("ltWrite").hidden=sealed;$("ltSealed").hidden=!sealed||lastDay;$("ltOpen").hidden=!(sealed&&lastDay);
  if(!sealed)$("ltText").value=LT;
  const left=total-di;$("ltCount").textContent=left===1?"Opens tomorrow 💌":`Opens in ${left} days 💌`;
