@@ -753,6 +753,8 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .jrleft{text-align:left;margin:2px 0 8px}
 .jrhow{background:var(--soft);border-radius:14px;padding:10px 12px;margin:0 0 12px}.jrhow p{margin:0;font-size:14px;color:var(--mute);line-height:1.45}.jrhow p+p{margin-top:6px}.jrhow b{color:var(--ink)}
 img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;border-radius:18px;display:block;margin:0 0 14px}
+.jrphoto{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;display:block;margin:0 0 10px}
+.jrhero[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1968,6 +1970,10 @@ const jrFmt=n=>(Math.round(n*10)/10).toString().replace(/\.0$/,"");
 const jrDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){return d}};
 const jrToday=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 let jrEdit=-1;
+const SCST={1:"assets/scale1.jpg"};
+function jrStage(pct,lost,wins){return pct>=100?5:pct>=50?4:pct>=25?3:(lost>0||wins>0)?2:1}
+function jrPhoto(pct,lost,wins,u){const st=jrStage(pct,lost,wins);return `<img class="jrphoto" src="${SCST[st]||"assets/scale.jpg"}" alt="Your scale">
+ <div class="jrlbl"><div><b>What I've let go of</b><span>${jrFmt(lost)} ${u}</span></div><div><b>What I've found</b><span>${wins} ${wins===1?"win":"wins"}</span></div></div>`}
 function jrScale(lost,wins,u,hide){const pe=Math.min(Math.floor(lost),24),he=Math.min(wins,24),tilt=Math.max(-12,Math.min(12,Math.min(lost,12)+Math.min(wins,8)*0.75));
  const pile=(n,cx,kind)=>{let o="";for(let i=0;i<n;i++){const row=Math.floor(i/6),col=i%6,x=cx-25+col*10+(row%2?5:0),y=-8-row*8;o+=kind?`<path transform="translate(${x} ${y}) scale(.42)" d="M0 6C-6 1-10-3-7-7c2-3 6-2 7 1 1-3 5-4 7-1 3 4-1 8-7 13z" fill="${["#E8879A","#F2A99A","#C9637A","#F5C2B5"][i%4]}"/>`:`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.6" fill="${["#9AA5A0","#B9C1BC","#7F8B86","#C9CFCB"][i%4]}"/>`}return o};
  return `<svg class="jrsvg" viewBox="0 0 300 190" role="img" aria-label="Your journey scale"><rect x="146" y="40" width="8" height="128" rx="3" fill="#B08D57"/><path d="M110 176h80l-10-10h-60z" fill="#B08D57"/><circle cx="150" cy="40" r="9" fill="#C9A66B"/>
@@ -1977,10 +1983,10 @@ function jrScale(lost,wins,u,hide){const pe=Math.min(Math.floor(lost),24),he=Mat
  <div class="jrlbl"><div><b>What I've let go of</b><span>${hide?"Hidden":jrFmt(lost)+" "+u}</span></div><div><b>What I've found</b><span>${wins} ${wins===1?"win":"wins"}</span></div></div>`}
 function jrLinkT(){const J=jrGet(),L=$("jrLinkS");if(!L)return;if(!J){L.innerHTML="<em>Optional</em> Tap here to add your weight and watch your scale tip towards what you've found";return}
  const E=[...J.e].sort((a,b)=>a.d<b.d?-1:1),cur=E.length?E[E.length-1].w:J.sw,lost=Math.max(0,J.sw-cur);L.innerHTML=(`${jrFmt(lost)} ${J.u} let go of · ${J.w.length} found`)+"<br>Tap to add this week's weight"}
-function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
+function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;{const h=$("jrCard").querySelector(".jrhero");if(h)h.hidden=!!J}
  if(!J){$("jrRowS").textContent="Optional · what I've let go of and what I've found";
   B.innerHTML=`<div class="jrintro">
-  <p><b>How it works:</b> a balance scale with two sides. On one side, <b>What I've let go of</b>: a little pebble for every kg you lose. On the other side, <b>What I've found</b>: a heart for every good thing you notice, like more energy or clothes that fit better. You add the hearts yourself by tapping a win once you've started.</p>
+  <p><b>How it works:</b> a balance scale with two sides. On one side, <b>What I've let go of</b>: pebbles for the kg you lose. On the other side, <b>What I've found</b>: hearts for the good things you notice, like more energy or clothes that fit better. You add the hearts yourself by tapping a win once you've started.</p>
   <p>Every kg you let go of and every win you add tips your scale towards what you've found.</p></div>
   <button class="btn jrgo" id="jrStart">Start my weight journey</button><p class="jrsmall">Not for you right now? That's perfectly fine. You can skip this and start any time.</p>
   <form class="jrform" id="jrSetup" hidden><label>Unit<select id="jrU"><option value="kg">kg</option><option value="lb">lb</option></select></label><label>Starting weight<input id="jrSW" type="number" inputmode="decimal" step="0.1" min="20" max="400" required></label><label>Goal weight<input id="jrGW" type="number" inputmode="decimal" step="0.1" min="20" max="400" required></label><label>Start date<input id="jrSD" type="date" required></label><button class="btn jrgo">Save and begin</button></form>`;
@@ -1989,8 +1995,8 @@ function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
    jrSet({u:$("jrU").value,sw,gw,sd:$("jrSD").value,e:[],w:[],hide:false,ms:[]});toast("Your journey has begun. Proud of you!")};return}
  const u=J.u,E=[...J.e].sort((a,b)=>a.d<b.d?-1:1),cur=E.length?E[E.length-1].w:J.sw,lost=Math.max(0,J.sw-cur),toGo=Math.max(0,cur-J.gw),tot=J.sw-J.gw,pct=Math.max(0,Math.min(100,lost/tot*100)),H=false;
  $("jrRowS").textContent=H?`${J.w.length} found · numbers hidden`:`${jrFmt(lost)} ${u} let go of · ${J.w.length} found`;
- B.innerHTML=`${jrScale(lost,J.w.length,u,H)}
- <div class="jrhow"><p><b>Pebbles</b> appear on their own: one for every kg you let go of, each time you add your weight below.</p><p><b>Hearts</b> are added by you: scroll down to <b>Add something I've found</b> and tap a win, like More energy.</p></div>
+ B.innerHTML=`${jrPhoto(pct,lost,J.w.length,u)}
+ <div class="jrhow"><p><b>Pebbles</b> grow as you let go of kg. Add your weight below each week.</p><p><b>Hearts</b> are added by you: scroll down to <b>Add something I've found</b> and tap a win, like More energy.</p><p>The more you let go of and the more you find, the further your scale tips towards <b>What I've found</b>.</p></div>
  <div class="jrstats">${H?`<div class="jrbar"><i style="width:${pct}%"></i></div><p class="jrsmall">${Math.round(pct)}% of the way to your goal</p>`:`<div><b>${jrFmt(J.sw)} ${u}</b><span>I started at</span></div><div><b>${jrFmt(toGo)} ${u}</b><span>to go</span></div><div><b>${jrFmt(J.gw)} ${u}</b><span>my goal</span></div></div><div class="jrbar"><i style="width:${pct}%"></i></div>`}${H?"":""}
  <h3>Add my weight</h3><form class="jrform jrrow" id="jrAdd"><label>Date<input id="jrD" type="date" required></label><label>Weight (${u})<input id="jrW" type="number" inputmode="decimal" step="0.1" min="20" max="400" required></label><button class="btn jrgo">${jrEdit>=0?"Save changes":"Add"}</button></form>
  <p class="jrsmall">Tip: weigh yourself once a week, on the same day and time, for the truest picture.</p>
