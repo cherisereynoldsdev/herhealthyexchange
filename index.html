@@ -750,6 +750,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 #v-grow section.card[aria-labelledby=lth] .ltc{background:rgba(255,255,255,.7)}
 .kpnote{font-size:13.5px;color:var(--mute);margin:12px 0 0;text-align:center}.kplink{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--pt);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kpcard.kplink{text-decoration:none}.kpcard{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1.5px dashed color-mix(in srgb,var(--p) 50%,#fff);border-radius:20px;padding:12px 14px;margin:4px 0 14px;cursor:pointer;font:inherit;color:var(--ink)}.kpcard .kpic{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.kpcard .kpic svg{width:22px;height:22px;fill:var(--p)}.kpcard b{display:block;font-size:16px}.kpcard small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:2px}.kpcard .chev{font-size:24px;color:var(--pt)}
+.jrleft{text-align:left;margin:2px 0 8px}
 </style>
 </head>
 <body>
@@ -1989,7 +1990,7 @@ function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
  <div class="jrstats">${H?`<div class="jrbar"><i style="width:${pct}%"></i></div><p class="jrsmall">${Math.round(pct)}% of the way to your goal</p>`:`<div><b>${jrFmt(J.sw)} ${u}</b><span>I started at</span></div><div><b>${jrFmt(toGo)} ${u}</b><span>to go</span></div><div><b>${jrFmt(J.gw)} ${u}</b><span>my goal</span></div></div><div class="jrbar"><i style="width:${pct}%"></i></div>`}${H?"":""}
  <h3>Add my weight</h3><form class="jrform jrrow" id="jrAdd"><label>Date<input id="jrD" type="date" required></label><label>Weight (${u})<input id="jrW" type="number" inputmode="decimal" step="0.1" min="20" max="400" required></label><button class="btn jrgo">${jrEdit>=0?"Save changes":"Add"}</button></form>
  <p class="jrsmall">Tip: weigh yourself once a week, on the same day and time, for the truest picture.</p>
- <h3>Add something I've found</h3><div class="jrchips">${JRWINS.map(w=>`<button class="jrchip" data-win="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+ <h3>Add something I've found</h3><p class="jrsmall jrleft">Noticed something good? Tap one below, or write your own. Each one adds a heart to your scale.</p><div class="jrchips">${JRWINS.map(w=>`<button class="jrchip" data-win="${esc(w)}">${esc(w)}</button>`).join("")}</div>
  <form class="jrform jrrow" id="jrWinF"><label class="jrgrow">Or write your own<input id="jrWin" maxlength="60" placeholder="I walked 5 km without stopping"></label><button class="btn jrgo">Add</button></form>
  ${J.w.length?`<div class="jrfound">${J.w.map((w,i)=>`<span class="jrwin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>${esc(w.t)}<button aria-label="Remove" data-wdel="${i}">×</button></span>`).join("")}</div>`:""}
  <h3>My journey so far</h3><ol class="jrlist">${[...E].reverse().map(x=>{const i=J.e.indexOf(x),prev=E[E.indexOf(x)-1],pw=prev?prev.w:J.sw,ch=pw-x.w;
