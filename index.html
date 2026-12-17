@@ -693,7 +693,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .bar i{display:block;height:100%;background:var(--p);border-radius:9px;transition:width .4s}
 .verse{text-align:center;padding:22px 18px;background:linear-gradient(var(--soft),var(--card))}
 .verse p{font-family:"Playfair Display",serif;font-size:20px;line-height:1.4;margin:8px 0}
-.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:6}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;box-sizing:border-box;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:6}
 .tabimg{width:28px;height:28px;object-fit:contain;display:block;transition:transform .2s}.tab.on .tabimg{transform:scale(1.15)}.tabimg.wide{width:46px}
 .tab{border:0;background:transparent;display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;line-height:1.15;font-size:11px;font-weight:700;color:var(--mute);min-height:54px;padding:6px 0}
 .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -744,10 +744,10 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .jropts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.jrtog{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}.jrtog input{width:20px;height:20px;accent-color:var(--p)}.jropts .ghost{color:var(--pt);border-color:var(--line)}
 .jrex{margin:0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 .jrlink{margin-top:4px}.jrli{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.jrli svg{width:34px;height:34px;stroke:var(--p);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.jrlink small em{display:inline-block;font-style:normal;font-weight:800;font-size:11.5px;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 8px;margin:0 6px 3px 0}
-#v-grow section.card[aria-labelledby=chh],#v-grow section.card[aria-labelledby=mgh]{background:color-mix(in srgb,var(--a) 24%,#fff);border-color:color-mix(in srgb,var(--a) 55%,#fff)}
-#v-grow section.card[aria-labelledby=lth],#v-grow section.card[aria-labelledby=mlh]{background:var(--lt,color-mix(in srgb,var(--p) 17%,#fff));border-color:color-mix(in srgb,var(--lt,var(--p)) 70%,#888 12%)}
-#v-grow section.card[aria-labelledby=chh],#v-grow section.card[aria-labelledby=mgh],#v-grow section.card[aria-labelledby=lth],#v-grow section.card[aria-labelledby=mlh]{border-width:1.5px;border-style:solid}
-#v-grow section.card[aria-labelledby=lth] .ltc{background:rgba(255,255,255,.7)}
+#v-grow section.card[aria-labelledby=chh],#v-keep section.card[aria-labelledby=mgh]{background:color-mix(in srgb,var(--a) 24%,#fff);border-color:color-mix(in srgb,var(--a) 55%,#fff)}
+#v-keep section.card[aria-labelledby=lth],#v-keep section.card[aria-labelledby=mlh]{background:var(--lt,color-mix(in srgb,var(--p) 17%,#fff));border-color:color-mix(in srgb,var(--lt,var(--p)) 70%,#888 12%)}
+#v-grow section.card[aria-labelledby=chh],#v-grow section.card[aria-labelledby=mgh],#v-keep section.card[aria-labelledby=lth],#v-keep section.card[aria-labelledby=mlh]{border-width:1.5px;border-style:solid}
+#v-keep section.card[aria-labelledby=lth] .ltc{background:rgba(255,255,255,.7)}
 .kpnote{font-size:13.5px;color:var(--mute);margin:12px 0 0;text-align:center}.kplink{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--pt);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kpcard.kplink{text-decoration:none}.kpcard{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:color-mix(in srgb,var(--p) 32%,#fff);border:1.5px solid color-mix(in srgb,var(--p) 55%,#fff);border-radius:20px;padding:12px 14px;margin:4px 0 14px;box-shadow:0 8px 18px -12px color-mix(in srgb,var(--p) 70%,#000);cursor:pointer;font:inherit;color:var(--ink)}.kpcard .kpic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.kpcard .kpic svg{width:22px;height:22px;fill:var(--p)}.kpcard b{display:block;font-size:16px}.kpcard small{display:block;color:color-mix(in srgb,var(--ink) 80%,var(--p));font-size:13.5px;line-height:1.4;margin-top:2px}.kpcard .chev{font-size:24px;color:var(--pt)}
 .jrleft{text-align:left;margin:2px 0 8px}
@@ -755,6 +755,9 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;border-radius:18px;display:block;margin:0 0 14px}
 .jrphoto{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;display:block;margin:0 0 10px}
 .jrhero[hidden]{display:none}
+.ltrem{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--a) 30%,#fff);border:1.5px solid color-mix(in srgb,var(--a) 70%,#fff);border-radius:18px;padding:10px 14px;margin:12px 0 0;cursor:pointer}.ltrem[hidden]{display:none}.ltrem img{width:52px;height:44px;object-fit:contain;flex:none}.ltrem b{display:block;font-size:15.5px}.ltrem small{display:block;font-size:13.5px;color:var(--mute);line-height:1.35;margin-top:2px}.ltrem .chev{font-size:24px;color:var(--pt)}
+.tab{position:relative;font-size:10.5px}.tdot{position:absolute;top:4px;left:calc(50% + 10px);width:10px;height:10px;border-radius:50%;background:#E0607A;border:2px solid #fff}.tdot[hidden]{display:none}
+main[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -843,7 +846,8 @@ img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:
    </div>
    <div class="quote"><span>Mindset Power</span><div id="mindset"></div></div>
    <div class="checks" id="checks"></div>
-   <button class="golink" id="golink"><span class="gic"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-1-4-5-6-8-5 1 4 4 6 8 5Z"/><path d="M12 11c1-5 5-7 9-6-1 5-5 7-9 6Z"/></svg></span><span class="gtx"><b>Take me to Grow</b>Today's tips, your monthly challenge and your letters</span><span class="garr"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+   <button class="ltrem" id="ltRem" hidden><img src="assets/letter.png" alt=""><span><b>Time to write this month's letter</b><small>A new month has begun. Write to the woman you're becoming before you forget.</small></span><span class="chev">›</span></button>
+   <button class="golink" id="golink"><span class="gic"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-1-4-5-6-8-5 1 4 4 6 8 5Z"/><path d="M12 11c1-5 5-7 9-6-1 5-5 7-9 6Z"/></svg></span><span class="gtx"><b>Take me to Grow</b>Today's 4 tips and your monthly challenge</span><span class="garr"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
   </section>
 
 
@@ -858,7 +862,6 @@ img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:
   <article class="tip"><div class="tic"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M12 12c0-4 2-7 6-8-1 4-3 7-6 8Z"/></svg></div><div><h3>Nutrition tip</h3><p id="g1"></p></div></article>
   <article class="tip"><div class="tic"><svg viewBox="0 0 24 24"><path d="M5 20h14l-2-12H7Z"/><circle cx="12" cy="6" r="2"/><path d="M12 12v4"/></svg></div><div><h3>Weight fact</h3><p id="g2"></p></div></article>
   <article class="tip"><div class="tic"><svg viewBox="0 0 24 24"><path d="M9 4h6v4H9z"/><path d="M5 6h4M15 6h4v14H5V6"/><path d="m8.5 14 2.5 2.5 4.5-5"/></svg></div><div><h3>Life-skills action</h3><p id="g3"></p><button class="did sm2" id="liBtn">I did it!</button><textarea id="liNote" class="jr sm" rows="2" placeholder="Anything you want to remember? (optional)"></textarea></div></article>
-  <button class="kpcard kplink" type="button"><span class="kpic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><span><b>Your keepsakes are saved</b><small>Your growth pictures, letters and weight journey are all kept in My keepsakes on the Me page (the Me button at the top of your screen). Tap here to see them there, or just scroll down to see them below.</small></span><span class="chev">›</span></button>
   <section class="card" aria-labelledby="chh">
    <div class="lab chlab">Monthly challenge</div>
    <h3 id="chh"></h3>
@@ -871,13 +874,11 @@ img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:
    <div class="how"><b>How a day counts</b>Complete all three on My Day: <span>Mindset Power</span><span>Today's action</span><span>Fill your cup</span></div>
   </section>
 
-  <section class="card" aria-labelledby="mgh">
-   <div class="lab chlab">My growth</div>
-   <h3 id="mgh">Your year of growth</h3>
-   <p class="muted" style="margin:4px 0 0">Every month's picture is kept here, finished or not. Look how far you've come.</p>
-   <div class="gal" id="gal"></div>
-   <p class="note" id="galNote" style="margin:8px 0 0;text-align:left"></p>
-  </section>
+  <p class="note">Sample content for the launch preview.</p>
+ </main>
+
+<main id="v-keep" hidden>
+  <section class="hello"><h1>My keepsakes</h1><p>Look back and see how far you've come, whenever you like.</p></section>
   <section class="card" aria-labelledby="lth">
    <img class="ltimg" src="assets/letter.png" alt="">
    <div class="lab chlab">A letter to future me</div>
@@ -898,10 +899,20 @@ img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:
    <p class="muted" style="margin:4px 0 0">Every month's letter is kept here. Tap an opened one to read it again.</p>
    <div class="gal" id="lgal"></div>
   </section>
-  <button class="fnote jrlink" id="jrLink"><img class="jrli" src="assets/scale.jpg" alt=""><span><b>My weight journey</b><small id="jrLinkS">Optional</small></span><span class="garr"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
-  <p class="note">Sample content for the launch preview.</p>
+  <section class="card" aria-labelledby="mgh">
+   <div class="lab chlab">My growth</div>
+   <h3 id="mgh">Your year of growth</h3>
+   <p class="muted" style="margin:4px 0 0">Every month's picture is kept here, finished or not. Look how far you've come.</p>
+   <div class="gal" id="gal"></div>
+   <p class="note" id="galNote" style="margin:8px 0 0;text-align:left"></p>
+  </section>
+  <section class="card jr" id="jrCard" aria-labelledby="jrh">
+   <img class="jrhero" src="assets/scale.jpg" alt="A balance scale with pebbles on one side and pink hearts on the other">
+   <div class="jrhd"><h2 id="jrh">My weight journey</h2><span class="jropt">Optional</span></div>
+   <p class="jrsub">This part is completely your choice. Fill it in only if you'd like to. Your numbers stay private on your phone.</p>
+   <div id="jrBody"></div>
+  </section>
  </main>
-
  <main id="v-me" hidden>
   <button class="back" id="meBack"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Back</button>
   <section class="mehead">
@@ -933,12 +944,6 @@ img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:
    <button class="merow" data-go="mlh"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5.5' width='18' height='13' rx='2'/><path d='M3.5 7l8.5 6 8.5-6'/></svg></span><span><b>My letters</b><small>Letters to future me</small></span><span class="chev">›</span></button>
    <div class="mestrip" data-go="mlh" id="meLt" role="button" aria-label="Open my letters"></div>
    <button class="merow" id="jrRow"><span class="mri"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z'/></svg></span><span><b>My weight journey</b><small id="jrRowS">Optional · what I've let go of and what I've found</small></span><span class="chev">›</span></button>
-  </section>
-  <section class="card jr" id="jrCard" aria-labelledby="jrh">
-   <img class="jrhero" src="assets/scale.jpg" alt="A balance scale with pebbles on one side and pink hearts on the other">
-   <div class="jrhd"><h2 id="jrh">My weight journey</h2><span class="jropt">Optional</span></div>
-   <p class="jrsub">This part is completely your choice. Fill it in only if you'd like to. Your numbers stay private on your phone.</p>
-   <div id="jrBody"></div>
   </section>
   <p class="note">Her Healthy Exchange · made with love for women</p>
  </main>
@@ -1149,6 +1154,7 @@ img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:
  <nav class="tabs" aria-label="Main">
   <button class="tab on" data-v="home" aria-current="page"><img class="tabimg" src="assets/tabs/myday.png" alt="">My Day</button>
   <button class="tab" data-v="grow"><img class="tabimg" src="assets/tabs/grow.png" alt="">Grow</button>
+  <button class="tab" data-v="keep"><img class="tabimg" src="assets/letter.png" alt="">Keepsakes<i class="tdot" id="keepDot" hidden></i></button>
   <button class="tab"><img class="tabimg" src="assets/tabs/plate2.png" alt="">Know Your Plate</button>
   <button class="tab" data-v="nourish"><img class="tabimg" src="assets/tabs/nourish.png" alt="">Move &amp; Nourish</button>
   <button class="tab" data-v="comm"><img class="tabimg" src="assets/tabs/comm.png" alt="">Women's Community</button>
@@ -1901,7 +1907,7 @@ function render(){setTimeout(()=>{updBell();if(!$("v-comm").hidden)renderComm()}
  $("galNote").textContent=sampled?"Earlier months show sample progress in this preview.":"";
  const LT=store.get(key+"lt",""),sealed=store.get(key+"lts",false),lastDay=di>=total;
  $("lth").textContent=lastDay&&sealed?"Your letter is open":sealed?"Your letter is sealed":"Write to the woman you're becoming";
- $("ltPrompt").textContent=LPROMPT[mi];$("ltPic").src=LTPIC[mi]||LTPIC[0];
+ $("ltPrompt").textContent=LPROMPT[mi];$("ltPic").src=LTPIC[mi]||LTPIC[0];if(typeof ltRemind==="function")ltRemind();
  $("ltWrite").hidden=sealed;$("ltSealed").hidden=!sealed||lastDay;$("ltOpen").hidden=!(sealed&&lastDay);
  if(!sealed)$("ltText").value=LT;
  const left=total-di;$("ltCount").textContent=left===1?"Opens tomorrow 💌":`Opens in ${left} days 💌`;
@@ -1939,14 +1945,15 @@ const TOUR=[
  {img:"assets/mark.png",t:n=>`Welcome, ${n}!`,x:"Here's a quick look around your new app. It takes about a minute."},
  {img:"assets/tabs/myday.png",tab:"home",t:()=>"My Day",x:"Your daily home: a Bible verse, a mindset, one small action and one minute to fill your cup. There's no falling behind here. Do all three each day, so your growth picture can grow."},
  {img:"assets/cup.png",el:"#fcup",t:()=>"Fill your cup",x:"One quiet minute, just for you. Press and hold the cup and breathe, and watch it fill. Every month brings a new tea flavour and a new exchange: breathe in New, breathe out Old. Breathe in Love, breathe out Doubt. That's your healthy exchange."},
- {img:"assets/tabs/grow.png",tab:"grow",t:()=>"Grow",x:"Four short tips every day: a little motivation, nutrition, a weight fact and a life skill. Your monthly challenge and your letters live here too."},
+ {img:"assets/tabs/grow.png",tab:"grow",t:()=>"Grow",x:"Four short tips every day: a little motivation, nutrition, a weight fact and a life skill. Your monthly challenge picture grows here too."},
  {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.4 1-3.8 0-4.8-1 1-0 2.4 0 4.8zM14.2 9c2.4 0 3.8 1 4.8 0-1-1-2.4 0-4.8 0zM9.8 9c-2.4 0-3.8-1-4.8 0 1 1 2.4 0 4.8 0zM12 11.2v10M12 17c-2-2.5-4.5-2.5-5.5-2 .5 2 3 3 5.5 2zM12 15.5c2-2.5 4.5-2.5 5.5-2-.5 2-3 3-5.5 2z"/></svg>',view:"grow",el:'section[aria-labelledby="chh"]',t:()=>"Your monthly challenge",x:"Every month is brand new: a new theme, new colours and a new picture that grows as you show up. A flower, a butterfly, a pearl necklace… Plus a new letter to write to future you, and a new tea in your cup with a new exchange. There's always something new to look forward to."},
- {img:"assets/letter.png",view:"grow",el:'section[aria-labelledby="lth"]',t:()=>"A letter to future you",x:"Once a month, write a letter to yourself. It stays sealed and opens on the last day of the month, so you can see how much you've grown."},
+ {img:"assets/letter.png",tab:"keep",view:"keep",t:()=>"Keepsakes",x:"Your treasure box. Your letters, all your growth pictures and your weight journey are kept here, so you can look back whenever you like and see how far you've come."},
+ {img:"assets/letter.png",view:"keep",el:'section[aria-labelledby="lth"]',t:()=>"A letter to future you",x:"Once a month, write a letter to yourself. It stays sealed and opens on the last day of the month, so you can see how much you've grown."},
+ {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>',view:"keep",el:"#jrCard",t:()=>"Your weight journey",x:"Optional, and completely your choice. If you'd like to, add your weight along the way and watch your scale tip from what you've let go of towards what you've found. It stays private on your phone."},
  {img:"assets/tabs/plate2.png",tabIdx:2,t:()=>"Know Your Plate",x:"Coming soon: scan your food with your camera and see its calories."},
  {img:"assets/tabs/nourish.png",tab:"nourish",t:()=>"Move & Nourish",x:"Your water tracker, your weekly meal plan with easy recipes, and workouts with pictures that show you how."},
  {img:"assets/tabs/comm.png",tab:"comm",t:()=>"Women's Community",x:"The heart of the app. Join Today's Fun Drop, share anything you like, and cheer each other on."},
  {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',top:1,t:()=>"Your corner",x:"Tap the heart at the top for your name, photo and keepsakes. The bell shows your messages."},
- {svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>',view:"me",el:"#jrCard",t:()=>"Your weight journey",x:"Optional, and completely your choice. If you'd like to, add your weight along the way and watch your scale tip from what you've let go of towards what you've found. It stays private on your phone."},
  {img:"assets/mark.png",t:()=>"You're all set!",x:"One small exchange at a time. We're so glad you're here."}];
 let tStep=0;
 function tourShow(){const S=TOUR[tStep],nm=store.get("name","")||"friend";{const v=S.view||(S.tab==="grow"?"grow":"home");if($("v-"+v).hidden)show(v)}
@@ -2020,9 +2027,8 @@ function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;{const 
  B.querySelectorAll("[data-jed]").forEach(b=>b.onclick=()=>{jrEdit=+b.dataset.jed;renderJr();$("jrAdd").scrollIntoView({block:"center"})});
  $("jrReset").onclick=()=>{const b=$("jrReset");if(b.dataset.sure){store.set("jr",null);jrEdit=-1;renderJr()}else{b.dataset.sure=1;b.textContent="Tap again to clear everything"}};
 }
-document.querySelectorAll(".kplink").forEach(b=>b.addEventListener("click",()=>{show("me");setTimeout(()=>$("meKeep").scrollIntoView({block:"start"}),60)}));
-$("jrLink").addEventListener("click",()=>{show("me");setTimeout(()=>$("jrCard").scrollIntoView({block:"start"}),60)});jrLinkT();
-$("jrRow").addEventListener("click",()=>$("jrCard").scrollIntoView({block:"start",behavior:"smooth"}));
+jrLinkT();
+$("jrRow").addEventListener("click",()=>{show("keep");setTimeout(()=>$("jrCard").scrollIntoView({block:"start"}),60)});
 function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("fdGo").textContent=store.get("setupDone",false)?"Take me on an app tour":"Continue my setup";$("founder").classList.add("on");$("founder").scrollTop=0;$("founder").scrollIntoView({block:"start"})}
 function startSetup(){$("suName").textContent=store.get("name","")||"friend";$("meSetup").hidden=false;show("me");setTimeout(()=>$("meSetup").scrollIntoView({block:"start"}),60)}
 function endSetup(tour){store.set("setupDone",true);$("meSetup").hidden=true;show("home");window.scrollTo(0,0);if(tour)setTimeout(tourStart,350)}
@@ -2102,7 +2108,7 @@ $("checks").addEventListener("focusout",e=>{if(e.target.id!=="jr"||$("didBtn"))r
  if(e.target.value.trim()&&!d.includes(1)){d=[...d,1];store.set(key+"done",d);render();if(d.length===3)countDay();toast("Saved and ticked off. Well done!")}});
 $("resetL").addEventListener("click",()=>{["lt","lts","ltanim"].forEach(k=>{try{localStorage.removeItem("hhe:m"+mi+k)}catch(e){}});render();toast("Letter reset. Write a new one!")});
 $("ltText").addEventListener("input",e=>store.set("m"+mi+"lt",e.target.value));
-$("ltSeal").addEventListener("click",()=>{const v=$("ltText").value.trim();if(v.length<10){toast("Write a little more first");return}store.set("m"+mi+"lt",v);store.set("m"+mi+"lts",true);store.set("m"+mi+"ltanim",false);render();toast("Sealed with love 💌")});
+$("ltSeal").addEventListener("click",()=>{const v=$("ltText").value.trim();if(v.length<10){toast("Write a little more first");return}store.set("m"+mi+"lt",v);store.set("m"+mi+"lts",true);ltRemind();store.set("m"+mi+"ltanim",false);render();toast("Sealed with love 💌")});
 $("lgal").addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b||b.dataset.lm==="")return;const i=+b.dataset.lm;
  $("ltSh").textContent="My "+MONTHS[i].n+" letter";$("ltSheetP").textContent=i===mi?store.get("m"+i+"lt",""):(store.get("m"+i+"lt","")||LSAMPLE);$("ltSheet").hidden=false;$("ltX").focus()});
 $("ltX").addEventListener("click",()=>{$("ltSheet").hidden=true});
@@ -2172,7 +2178,7 @@ $("mePhotoDel").addEventListener("click",()=>{store.set("photo","");renderMe();t
 $("meBack").addEventListener("click",()=>show("home"));
 $("meEditName").addEventListener("click",showW);
 $("meRem").addEventListener("change",e=>{store.set("reminder",e.target.value);toast(e.target.value?"Reminder set for "+e.target.value+". Reminders start when the app launches.":"Reminder turned off")});
-document.querySelectorAll("#v-me [data-go]").forEach(b=>b.addEventListener("click",()=>{show("grow");setTimeout(()=>$(b.dataset.go).scrollIntoView({block:"start",behavior:"smooth"}),60)}));
+document.querySelectorAll("#v-me [data-go]").forEach(b=>b.addEventListener("click",()=>{show("keep");setTimeout(()=>$(b.dataset.go).scrollIntoView({block:"start",behavior:"smooth"}),60)}));
 
 const DD=[["Kettlebell Farmers Carry", "240m", "2 × 16kg", "kb", "Walk tall holding a kettlebell in each hand."], ["Kettlebell Deadlift", "60 reps", "1 × 24kg", "kb", "Hinge at the hips and stand up tall."], ["Dumbbell Lunge", "60m", "2 × 7.5kg", "db", "Walking lunges with a dumbbell in each hand."], ["Dumbbell Snatch", "60 reps", "1 × 9kg", "db", "Floor to overhead in one smooth move."], ["Burpee Broad Jump", "60m", "Bodyweight", "bw", "A burpee, then jump forward. Repeat."], ["Kettlebell Goblet Squat", "60 reps", "1 × 12kg", "kb", "Hold the bell at your chest and squat."], ["Weight Plate Front Carry", "240m", "1 × 20kg", "wp", "Hug the plate to your chest and walk."], ["Dumbbell Push Press", "60 reps", "2 × 6kg", "db", "Dip your knees and drive the weights up."], ["Bear Crawl", "120m", "Bodyweight", "bw", "Hands and feet, knees just off the floor."], ["Weight Plate Clean & Press", "60 reps", "1 × 10kg", "wp", "Lift the plate to your chest, then press it up."], ["Weight Plate Overhead Carry", "180m", "1 × 10kg", "wp", "Hold the plate overhead and walk."], ["Dumbbell Devil Press", "20 reps", "2 × 5kg", "db", "Burpee on the dumbbells, then swing them overhead."]],DDK={kb:"Kettlebell",db:"Dumbbells",wp:"Weight plate",bw:"Bodyweight"};
 const DDP={0:"assets/ex/st01.jpg",1:"assets/ex/st02.jpg",2:"assets/ex/st03.jpg",3:"assets/ex/st04.jpg",4:"assets/ex/st05.jpg",5:"assets/ex/st06.jpg",6:"assets/ex/st07.jpg",7:"assets/ex/st08.jpg",8:"assets/ex/st09.jpg",9:"assets/ex/st10.jpg",10:"assets/ex/st11.jpg",11:"assets/ex/st12.jpg"};
@@ -2596,9 +2602,11 @@ $("cmTxt").addEventListener("keydown",e=>{if(e.key==="Enter")addComment($("cmTxt
 $("cmQuick").addEventListener("click",e=>{const b=e.target.closest("[data-qk]");if(b)addComment(b.dataset.qk)});
 ["cpSheet","cmSheet","pmSheet"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)$(id).hidden=true}));
 const segNudge=()=>{const g=document.querySelector(".seg");if(g)g.classList.toggle("nudge",!store.get("segSeen",false))};
-const show=v=>{if(v==="nourish")setTimeout(segNudge,0);if(v==="me")renderMe();if(v==="nourish")renderNourish();if(v==="comm")renderComm();["home","grow","nourish","me","comm"].forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.v===v;t.classList.toggle("on",on);on?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current")});$("app").scrollIntoView({block:"start"})};
+const show=v=>{if(v==="keep")renderJr();if(v==="nourish")setTimeout(segNudge,0);if(v==="me")renderMe();if(v==="nourish")renderNourish();if(v==="comm")renderComm();["home","grow","keep","nourish","me","comm"].forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.v===v;t.classList.toggle("on",on);on?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current")});$("app").scrollIntoView({block:"start"})};
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{if(t.dataset.v)show(t.dataset.v);else toast(t.textContent.trim()+" is coming soon")}));
 $("golink").addEventListener("click",()=>show("grow"));
+$("ltRem").addEventListener("click",()=>{show("keep");setTimeout(()=>document.querySelector('section[aria-labelledby="lth"]').scrollIntoView({block:"start"}),60)});
+function ltRemind(){const done=store.get("m"+mi+"lts",false);$("ltRem").hidden=done;$("keepDot").hidden=done}
 $("backDay")?.addEventListener("click",()=>{show("home");setTimeout(()=>{const t=$("golink");t.scrollIntoView({block:"center"})},50)});
 $("liBtn").addEventListener("click",()=>{const k="m"+mi+"d"+di+"li",on=!store.get(k,false);store.set(k,on);render();if(on)toast("Life skill unlocked!")});
 $("liNote").addEventListener("input",e=>store.set("m"+mi+"d"+di+"linote",e.target.value));
