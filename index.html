@@ -728,6 +728,8 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
 .fnote{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--p);color:#fff;border-radius:22px;padding:14px 16px;margin:0 0 14px;box-shadow:0 12px 24px -12px color-mix(in srgb,var(--p) 80%,#000);cursor:pointer}.fnote img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex:none}.fnote>span:nth-child(2){flex:1}.fnote b{display:block;font-family:"Playfair Display",serif;font-size:21px;line-height:1.15}.fnote small{display:block;font-size:14px;opacity:.92;margin-top:2px}.fnote .garr{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.fnote .garr svg{width:18px;height:18px;stroke:var(--p);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ltc{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:10px 12px;margin:12px 0 4px}.ltc img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}.ltc p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink)}.ltc i{display:block;font-family:Allura,cursive;font-style:normal;font-size:22px;color:var(--pt);margin-top:2px}
 .ib.me{width:60px;height:60px}.ib.me svg{width:20px;height:20px}.ib.me span{font-size:13.5px}header .ib.tb{right:auto!important;left:88px!important}
+.lrow{display:flex;align-items:center;gap:12px}.lpic{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);margin-left:auto;flex:none}
+.setup{border:2px solid var(--p)}.setup h2{font-size:22px;margin:0 0 6px}.setup>p{color:var(--mute);margin:0 0 12px}.sulist{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}.sulist li{font-size:15px;color:var(--mute)}.sulist b{display:block;color:var(--ink)}.setup .go{width:100%;background:var(--p);color:#fff;justify-content:center;min-height:52px}.setup .ghost{width:100%;justify-content:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -803,7 +805,7 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <div class="wkline" id="wkline"></div>
    <div class="treat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-7-4-6-1 .5 1.5 3 1 6 1Zm0 0c2-4 7-4 6-1-.5 1.5-3 1-6 1Z"/></svg><div><b>Your treat to yourself this month</b><span id="treatT2"></span><small id="treatP2"></small></div></div>
    <div class="full"><div class="weeks" id="weeks"></div>
-   <div class="row"><button class="btn" id="letterBtn">Read Cherise's letter</button></div></div>
+   <div class="row lrow"><button class="btn" id="letterBtn">Read Cherise's letter</button><img class="lpic" src="assets/cherise.jpg?v=2" alt="Cherise"></div></div>
    <div class="row hrow"><button class="btn ghost sm" id="aboutBtn">About this month</button><button class="btn ghost sm" id="catch2" hidden>Catch up</button></div>
    <div class="letter full" id="letter"></div>
   </section>
@@ -880,6 +882,13 @@ body.touring.tTop .top #bell,body.touring.tTop .top #avatar{box-shadow:0 0 0 4px
    <h1 id="meHi"></h1>
    <p id="meSince"></p>
    <p class="mequote">“Small exchanges daily. Stronger women together.”</p>
+  </section>
+  <section class="card setup" id="meSetup" hidden>
+   <h2>Welcome, <span id="suName">friend</span>! Let's set up your space</h2>
+   <p>Take a minute to make this app yours. You can change any of this later on this page.</p>
+   <ol class="sulist"><li><b>Read my note to you</b>Tap the green card below.</li><li><b>Add your photo</b>Optional. You can always add it another time.</li><li><b>Choose your daily reminder</b>A gentle nudge to open My Day.</li></ol>
+   <button class="btn go" id="suDone">Done, take me on an app tour</button>
+   <button class="btn ghost sm" id="suSkip">Skip the tour for now</button>
   </section>
   <button class="fnote" id="meNote"><img src="assets/cherise.jpg?v=2" alt=""><span><b>A note from Cherise</b><small>Why this app is my passion</small></span><span class="garr"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
   <section class="card">
@@ -1230,7 +1239,7 @@ const MONTHS=[
 {n:"February",t:"Love & Connection",tag:"Loved, connected, celebrated",p:"#C2607E",a:"#F7C6D2",m:"heart",
  intro:"This is our month of love: for the women around us, the friendships that carry us and the body that carries us every day. Expect kindness challenges, appreciation and plenty of pink.\n\nOur picture this month is a heart made of rose petals. One petal on its own is small and easy to blow away, but together they make something beautiful and whole. That's what connection does: every kind word, every friendship and every woman in this community is a petal, and together we make the heart.",
  weeks:["Love yourself well","Celebrate your friends","Kindness counts","Heart-healthy habits"],
- letter:"Dear friend, this month let's remember that love is shown in small, everyday ways, and that includes how we treat ourselves.",
+ letter:"Dear friend, this month let's remember that love is shown in small, everyday ways, and that includes how we treat ourselves. You were created with love and for love, and you never have to earn it. Speak to yourself the way you'd speak to someone you adore. Let this be the month you stop putting yourself last on your own list.",
  treat:["Flowers for two","Buy flowers for a friend, and a little bunch for yourself."],
  ex:["comparison","appreciation"],
  day:{t:"Love starts with how you speak to yourself",mind:"You would never motivate a woman you love by insulting her. Speak to yourself with the same gentleness today.",act:"Send one woman a message saying what you appreciate about her",work:"10-minute heart-pumper"},
@@ -1241,7 +1250,7 @@ const MONTHS=[
 {n:"March",t:"Strength",tag:"Stronger than you think",p:"#B0603F",a:"#F0BE8E",m:"bolt",
  intro:"Strong bodies and strong minds are built one rep and one choice at a time. This month we build muscle, confidence and the courage to keep going.\n\nOur picture this month is a mountain with the sun rising behind it. A mountain is never climbed in one big leap; it's climbed one step at a time, often slowly and sometimes out of breath. Keep putting one foot in front of the other, and one day you'll stand at the top and see how far you've come.",
  weeks:["Strong foundations","Lift yourself up","Strong boundaries","Finish strong"],
- letter:"Dear friend, strength isn't about how much you lift. It's about how many times you choose to show up.",
+ letter:"Dear friend, strength isn't about how much you lift. It's about how many times you choose to show up. I know some days getting out of bed feels like the hardest workout of all. Show up anyway, even if it's small and messy. Every time you do, you prove to yourself that you're stronger than you think.",
  treat:["A workout top you love","Something that makes you feel strong and confident every time you put it on."],
  ex:["'I can't'","'watch me'"],
  day:{t:"Start with what you have",mind:"Readiness grows every time you keep a promise to yourself. Today, replace 'I'll try' with 'I'm doing it.'",act:"Do one strength move before breakfast",work:"10-minute strong start"},
@@ -1252,7 +1261,7 @@ const MONTHS=[
 {n:"April",t:"Renew",tag:"Rest, renew, rise",p:"#7E6BA6",a:"#D9CBEF",m:"moon",
  intro:"As Easter reminds us of new life, we slow down to renew our minds, our routines and our hope.\n\nOur picture this month is the butterfly. Before it can fly, the caterpillar wraps itself in a cocoon and rests while it is quietly changed from the inside. It can't rush that time, and it doesn't need to. Rest isn't wasted time: it's where renewal happens, so you can rise with new wings.",
  weeks:["Renew your mind","Reset your routine","Rest without guilt","Rise again"],
- letter:"Dear friend, renewal isn't starting over. It's choosing what to carry forward.",
+ letter:"Dear friend, renewal isn't starting over. It's choosing what to carry forward. Look at what this year has already taught you, and gently put down what's been weighing you down. You don't have to carry it all. Rest, breathe, and let God make something new in you.",
  treat:["A calming candle","Light it for your evening wind-down this month."],
  ex:["guilt","grace"],
  day:{t:"Release, restore, restart",mind:"You don't have to carry every disappointment into the new day. Learn what you can and release the guilt.",act:"Write one thing you're ready to release",work:"10-minute stretch and breathe"},
@@ -1263,7 +1272,7 @@ const MONTHS=[
 {n:"May",t:"Nourish",tag:"Nourish to flourish",p:"#B83A32",a:"#F5D56E",m:"bowl",
  intro:"Food isn't the enemy. It's how we care for ourselves. This month: simple, affordable meals, smarter labels and enjoying what's on your plate.\n\nOur picture this month is a bowl filled with colour: fresh fruit, berries and greens. Each colour brings something different your body needs, so the more colour on your plate, the more good you give yourself. Nourishing yourself isn't about eating less; it's about filling your bowl with good things.",
  weeks:["Plate it, see it","Protein power","Label detective","Cook once, eat twice"],
- letter:"Dear friend, this month we make friends with food again: no drama, just nourishment.",
+ letter:"Dear friend, this month we make friends with food again: no drama, just nourishment. Your body isn't the enemy, and food isn't a reward or a punishment. It's how you care for the only body you'll ever live in. Eat slowly, eat with thanks, and give yourself the same care you so freely give everyone else.",
  treat:["A new lunchbox","A good container makes packing a healthy lunch easier."],
  ex:["food guilt","nourishment"],
  day:{t:"If you eat it, you plate it",mind:"Today isn't about eating perfectly. It's about waking up to your habits.",act:"Plate everything you eat today, snacks included",work:"10-minute kitchen-break workout"},
@@ -1274,7 +1283,7 @@ const MONTHS=[
 {n:"June",t:"Restore",tag:"Slow down, sleep deep",p:"#4F7091",a:"#BFD3E6",m:"moon",
  intro:"Halfway into the year, it's time to slow down and rest. This month focuses on sleep, stress, nourishing meals and refilling your cup before it runs empty.\n\nOur picture this month is the moon and the stars. The moon doesn't shine all the time: it has its quiet, dark nights, and then it grows full and bright again. Even the moon takes time to rest and restore. You're allowed to slow down too, and you'll shine again.",
  weeks:["Sleep matters","Stress less","Nourished and cared for","Refill your cup"],
- letter:"Dear friend, rest does not cancel discipline. It helps you come back stronger.",
+ letter:"Dear friend, rest does not cancel discipline. It helps you come back stronger. You're allowed to slow down without feeling guilty. Go to bed a little earlier, switch off a little sooner, and let quiet be enough. A rested woman isn't a lazy woman. She's a woman who knows her worth.",
  treat:["A calming herbal tea","Your evening wind-down cup for slow, restful nights."],
  ex:["running on empty","rest"],
  day:{t:"Refill before you run empty",mind:"Looking after yourself is not selfish. Self-care is sometimes simply water, a proper meal and an early night.",act:"Choose one simple refill for today",work:"10-minute gentle mobility"},
@@ -1285,7 +1294,7 @@ const MONTHS=[
 {n:"July",t:"Resilience",tag:"Steady within, strong throughout",p:"#8B3A5B",a:"#E9A9BE",m:"bolt",
  intro:"Halfway through the year, motivation can dip. This month builds the habits that keep you going when you don't feel like it.\n\nOur flower this month is the king protea. It grows in wild, rugged places where wildfires sweep through every few years. It survives because of a thick stem hidden under the ground: when fire burns everything above, new shoots grow back and it blooms again. Its thick, leathery leaves hold on through wind, poor soil and long dry summers. Resilience isn't never getting knocked down. It's having roots deep enough to grow back.",
  weeks:["Show up anyway","Talk back kindly","Keep moving","Halfway proud"],
- letter:"Dear friend, motivation comes and goes. Your decisions are what carry you through.",
+ letter:"Dear friend, motivation comes and goes. Your decisions are what carry you through. Some days you'll feel unstoppable, and some days you'll want to give up. On the hard days, just choose the next small thing. That's what resilience really is: not never falling, but always getting back up.",
  treat:["New walking socks","Happy feet, no excuses for skipping your walk."],
  ex:["'I'll start later'","'I'm doing it now'"],
  day:{t:"Your decision is stronger than your mood",mind:"You won't always feel motivated, and that doesn't mean you're failing. It means you've reached the moment that counts.",act:"Write your non-negotiable for this month",work:"10-minute indoor cardio"},
@@ -1296,7 +1305,7 @@ const MONTHS=[
 {n:"August",t:"Women's Month",tag:"Her strength, her story",p:"#6A4B8C",a:"#D6C3EC",m:"heart",
  intro:"This month is all about celebrating women. We honour the women who shaped us, share our stories and lift each other higher.\n\nOur picture this month is a bouquet of flowers tied with a ribbon. Every flower in it is different: a rose, a lily, a carnation, soft lilac blooms. Each one is beautiful on its own, but tied together they become something even more special. That's us: every woman brings her own colour, her own story and her own strength, and together we're a bouquet worth celebrating.",
  weeks:["Women who shaped us","Your story matters","Lift another woman","Celebrate you"],
- letter:"Dear friend, this month is for you and for every woman who keeps showing up for others. Let's celebrate.",
+ letter:"Dear friend, this month is for you and for every woman who keeps showing up for others. Let's celebrate. Your story matters, the hard chapters too. Look at the women walking beside you and cheer them on loudly. When one of us rises, we lift each other higher.",
  treat:["Celebrate a woman","Treat yourself and a woman who inspires you to coffee."],
  ex:["self-doubt","confidence"],
  day:{t:"Her strength, her story",mind:"The kindness you give matters. Today, let some of it find its way back to you.",act:"Write a thank-you note to a woman who shaped you",work:"10-minute strong women circuit"},
@@ -1307,7 +1316,7 @@ const MONTHS=[
 {n:"September",t:"Grow",tag:"Rooted and rising",p:"#4D7A3C",a:"#C9A57A",m:"sprout",
  intro:"Growth can happen in any season, and so can yours. This month we plant good habits, water them daily and give ourselves time to bloom.\n\nOur picture this month is a small seedling pushing up through the soil. Before you ever saw those two little leaves, roots were quietly growing underground where no one could see. Growth often starts in the hidden places, in the small choices nobody notices. Keep watering your roots every day, and in time you'll see yourself rising.",
  weeks:["Plant the seed","Deep roots","Water daily","Bloom where you are"],
- letter:"Dear friend, growth is often quiet before it shows. Keep watering what matters.",
+ letter:"Dear friend, growth is often quiet before it shows. Keep watering what matters. You may not see the change in the mirror yet, but it's happening in your habits, your thoughts and your heart. Don't dig up the seed to check if it's growing. Trust the process, and trust the One who makes things grow.",
  treat:["Buy yourself a plant","Care for it all month as a reminder that growth takes daily care."],
  ex:["staying stuck","growing"],
  day:{t:"Progress is happening",mind:"You don't have to change everything in one day. Keep going, even when progress feels quiet.",act:"Write down one positive choice you made this week",work:"10-minute outdoor walk"},
@@ -1318,7 +1327,7 @@ const MONTHS=[
 {n:"October",t:"Care",tag:"Check in, show up, care deeply",p:"#C9566E",a:"#F6B7C3",m:"heart",
  intro:"This awareness month is about caring for your health with check-ups, self-checks and the courage to put yourself on your own to-do list.\n\nOur picture this month is two open hands gently holding a heart. We spend so much of our lives holding everyone else's hearts: our families, our friends, the people who need us. This month, those hands are yours, and the heart is your own. Caring for yourself isn't selfish; it's how you keep a heart strong enough to keep caring for others.",
  weeks:["Book the check-up","Know your body","Care for each other","Care without guilt"],
- letter:"Dear friend, looking after your health is one of the most loving things you can do for the people who love you.",
+ letter:"Dear friend, looking after your health is one of the most loving things you can do for the people who love you. Book the check-up you've been putting off. Ask for help when you need it. Caring for yourself isn't selfish; it's how you keep loving well for many years to come.",
  treat:["Book your check-up","Make that doctor's or clinic appointment you've been putting off."],
  ex:["putting myself last","self-care"],
  day:{t:"Put yourself on the list",mind:"You cannot keep giving everything to everyone else while ignoring your own needs.",act:"Make one health appointment you've been postponing",work:"10-minute pink power walk"},
@@ -1329,7 +1338,7 @@ const MONTHS=[
 {n:"November",t:"Gratitude",tag:"Grateful and grounded",p:"#6E7B3E",a:"#D9B26A",m:"sprout",
  intro:"As the year winds down we notice the good, celebrate how far we've come and finish the year with a grateful, grounded heart.\n\nOur picture this month is a bundle of golden wheat. Wheat isn't grown in a day: it's planted, watered and waited on through the whole year before it's ready to gather. This is our harvest month. Look back at every small seed you planted this year and be thankful for all that has grown, in your body, your heart and your life.",
  weeks:["Notice the good","Gratitude chain","Proud of progress","Finish strong"],
- letter:"Dear friend, look how far you've come. Every small exchange this year has counted.",
+ letter:"Dear friend, look how far you've come. Every small exchange this year has counted. Take a moment to remember where you started, and thank yourself for not giving up. Gratitude turns what we have into enough. And you, my friend, are more than enough.",
  treat:["A gratitude jar","Add a note every day and read them all on the last day."],
  ex:["complaining","gratitude"],
  day:{t:"Add to the chain",mind:"Reflection isn't dwelling on the past. It's using what you've learned to make your next decision wiser.",act:"Write three wins from this week",work:"10-minute feel-good ten"},
@@ -1340,7 +1349,7 @@ const MONTHS=[
 {n:"December",t:"Joy",tag:"Joy in balance",p:"#2F6B52",a:"#E07A6E",m:"star",
  intro:"Holidays, travel and family time: this month is about enjoying the season without abandoning yourself. Celebrate, rest and keep a few kind habits.\n\nOur picture this month is a shining star with little sparkles all around it. A star doesn't shine to be perfect; it simply shines, and it lights up the dark for everyone nearby. As the year ends, let your joy shine too. You've grown so much this year, and your light helps other women find their way.",
  weeks:["Plan for joy","Holiday balance","Rest and family","Reflect and dream"],
- letter:"Dear friend, enjoy every celebration. Saturday and Sunday still count, and so does joy.",
+ letter:"Dear friend, enjoy every celebration. Saturday and Sunday still count, and so does joy. You don't have to be perfect this season; you just have to be present. Laugh freely, love deeply and rest without guilt. I'm so proud of the woman you've become this year.",
  treat:["An hour just for you","Book one unhurried hour for yourself during the holidays."],
  ex:["all-or-nothing","balance"],
  day:{t:"Enjoy with intention",mind:"You don't have to choose between caring for your body and enjoying the season. You can do both with intention.",act:"Decide on one habit you'll keep through the holidays",work:"10-minute holiday shake-out"},
@@ -1890,7 +1899,7 @@ render();
 const showW=()=>{$("welcome").classList.add("on");$("wname").value=store.get("name","");window.scrollTo(0,0);setTimeout(()=>$("wname").focus(),50)};
 if(!store.get("name",""))showW();
 $("wform").addEventListener("submit",e=>{e.preventDefault();const v=$("wname").value.trim().replace(/\s+/g," ");if(!v)return;
- const n=v.charAt(0).toUpperCase()+v.slice(1);store.set("name",n);$("welcome").classList.remove("on");render();if(!store.get("founderSeen",false)){showFounder()}else if(!store.get("tourDone",false))setTimeout(tourStart,350);else toast("Welcome, "+n+"! You belong here.")});
+ const n=v.charAt(0).toUpperCase()+v.slice(1);store.set("name",n);$("welcome").classList.remove("on");render();if(!store.get("setupDone",false)){startSetup()}else if(!store.get("tourDone",false))setTimeout(tourStart,350);else toast("Welcome, "+n+"! You belong here.")});
 $("resetW").addEventListener("click",showW);
 const TOUR=[
  {img:"assets/mark.png",t:n=>`Welcome, ${n}!`,x:"Here's a quick look around your new app. It takes about a minute."},
@@ -1918,9 +1927,12 @@ function tourShow(){const S=TOUR[tStep],nm=store.get("name","")||"friend";{const
  else if(S.top){const r=$("avatar").getBoundingClientRect();a.style.left=(r.left+r.width/2)+"px";a.classList.add("up");a.textContent="↑";a.style.top=(r.bottom+6)+"px";a.style.display="block"}
  else a.style.display="none";
  $("tNext").focus()}
-function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("founder").classList.add("on");$("founder").scrollTop=0;$("founder").scrollIntoView({block:"start"})}
+function showFounder(){$("fdName").textContent=store.get("name","")||"friend";$("fdGo").textContent=store.get("setupDone",false)?"Take me on an app tour":"Continue my setup";$("founder").classList.add("on");$("founder").scrollTop=0;$("founder").scrollIntoView({block:"start"})}
+function startSetup(){$("suName").textContent=store.get("name","")||"friend";$("meSetup").hidden=false;show("me");setTimeout(()=>$("meSetup").scrollIntoView({block:"start"}),60)}
+function endSetup(tour){store.set("setupDone",true);$("meSetup").hidden=true;show("home");window.scrollTo(0,0);if(tour)setTimeout(tourStart,350)}
+$("suDone").addEventListener("click",()=>endSetup(true));$("suSkip").addEventListener("click",()=>endSetup(false));
 $("meNote").addEventListener("click",showFounder);
-$("fdGo").addEventListener("click",()=>{store.set("founderSeen",true);$("founder").classList.remove("on");setTimeout(tourStart,250)});
+$("fdGo").addEventListener("click",()=>{store.set("founderSeen",true);$("founder").classList.remove("on");if(!store.get("setupDone",false)){$("meSetup").scrollIntoView({block:"start"});return}setTimeout(tourStart,250)});
 function tourStart(){show("home");window.scrollTo(0,0);tStep=0;document.body.classList.add("touring");$("tour").hidden=false;$("tDim").hidden=false;tourShow()}
 function tourEnd(){document.querySelectorAll(".tlift").forEach(x=>x.classList.remove("tlift"));window.scrollTo(0,0);store.set("tourDone",true);$("tour").hidden=true;$("tDim").hidden=true;$("tArrow").style.display="none";document.body.classList.remove("touring","tTop");document.querySelectorAll(".tab").forEach(b=>b.classList.remove("tspot"))}
 $("tNext").addEventListener("click",()=>{if(tStep>=TOUR.length-1){tourEnd();return}tStep++;tourShow()});
