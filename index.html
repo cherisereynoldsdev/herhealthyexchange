@@ -1974,7 +1974,7 @@ function jrScale(lost,wins,u,hide){const pe=Math.min(Math.floor(lost),24),he=Mat
  <g transform="translate(240 40) rotate(${-tilt})"><path d="M0 0L-30 62M0 0L30 62" stroke="#B08D57" stroke-width="1.6"/><path d="M-38 62h76a38 14 0 0 1-76 0z" fill="#E9E0D2" stroke="#B08D57" stroke-width="1.5"/><g transform="translate(0 64)">${pile(he,0,1)}</g></g></g></svg>
  <div class="jrlbl"><div><b>What I've let go of</b><span>${hide?"Hidden":jrFmt(lost)+" "+u}</span></div><div><b>What I've found</b><span>${wins} ${wins===1?"win":"wins"}</span></div></div>`}
 function jrLinkT(){const J=jrGet(),L=$("jrLinkS");if(!L)return;if(!J){L.innerHTML="<em>Optional</em> Tap here to add your weight and watch your scale tip towards what you've found";return}
- const E=[...J.e].sort((a,b)=>a.d<b.d?-1:1),cur=E.length?E[E.length-1].w:J.sw,lost=Math.max(0,J.sw-cur);L.innerHTML=(J.hide?`${J.w.length} found`:`${jrFmt(lost)} ${J.u} let go of · ${J.w.length} found`)+"<br>Tap to add this week's weight"}
+ const E=[...J.e].sort((a,b)=>a.d<b.d?-1:1),cur=E.length?E[E.length-1].w:J.sw,lost=Math.max(0,J.sw-cur);L.innerHTML=(`${jrFmt(lost)} ${J.u} let go of · ${J.w.length} found`)+"<br>Tap to add this week's weight"}
 function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
  if(!J){$("jrRowS").textContent="Optional · what I've let go of and what I've found";
   B.innerHTML=`<div class="jrintro"><p class="jrsmall jrex">Example</p>${jrScale(3,3,"kg",false).replace('aria-label="Your journey scale"','aria-label="Example scale"')}
@@ -1985,7 +1985,7 @@ function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
   $("jrStart").onclick=()=>{$("jrSetup").hidden=false;$("jrStart").hidden=true;$("jrSD").value=jrToday();$("jrSW").focus()};
   $("jrSetup").onsubmit=e=>{e.preventDefault();const sw=+$("jrSW").value,gw=+$("jrGW").value;if(!(sw>0&&gw>0))return;if(gw>=sw){toast("Your goal weight should be lower than your starting weight.");return}
    jrSet({u:$("jrU").value,sw,gw,sd:$("jrSD").value,e:[],w:[],hide:false,ms:[]});toast("Your journey has begun. Proud of you!")};return}
- const u=J.u,E=[...J.e].sort((a,b)=>a.d<b.d?-1:1),cur=E.length?E[E.length-1].w:J.sw,lost=Math.max(0,J.sw-cur),toGo=Math.max(0,cur-J.gw),tot=J.sw-J.gw,pct=Math.max(0,Math.min(100,lost/tot*100)),H=J.hide;
+ const u=J.u,E=[...J.e].sort((a,b)=>a.d<b.d?-1:1),cur=E.length?E[E.length-1].w:J.sw,lost=Math.max(0,J.sw-cur),toGo=Math.max(0,cur-J.gw),tot=J.sw-J.gw,pct=Math.max(0,Math.min(100,lost/tot*100)),H=false;
  $("jrRowS").textContent=H?`${J.w.length} found · numbers hidden`:`${jrFmt(lost)} ${u} let go of · ${J.w.length} found`;
  B.innerHTML=`${jrScale(lost,J.w.length,u,H)}
  <div class="jrhow"><p><b>Pebbles</b> appear on their own: one for every kg you let go of, each time you add your weight below.</p><p><b>Hearts</b> are added by you: scroll down to <b>Add something I've found</b> and tap a win, like More energy.</p></div>
@@ -1999,7 +1999,7 @@ function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
   const msg=ch>0?`${jrFmt(J.sw-x.w)} ${u} let go of so far`:ch<0?"Bodies go up and down. You're still on your way.":"Holding steady. Steady is good.";
   return `<li><div><b>${jrDate(x.d)}</b><span>${H?"":jrFmt(x.w)+" "+u+" · "}${msg}</span></div><button class="jred" data-jed="${i}">Edit</button><button class="jrdel" data-jdel="${i}" aria-label="Delete">×</button></li>`}).join("")}
  <li class="jrfirst"><div><b>${jrDate(J.sd)}</b><span>${H?"":jrFmt(J.sw)+" "+u+" · "}The start of my journey</span></div></li></ol>
- <div class="jropts"><label class="jrtog"><input type="checkbox" id="jrHide" ${H?"checked":""}> Hide my numbers</label><button class="btn ghost sm" id="jrReset">Start over</button></div>`;
+ <div class="jropts"><span></span><button class="btn ghost sm" id="jrReset">Start over</button></div>`;
  const ed=jrEdit>=0?J.e[jrEdit]:null;$("jrD").value=ed?ed.d:jrToday();if(ed)$("jrW").value=ed.w;
  $("jrAdd").onsubmit=e=>{e.preventDefault();const w=+$("jrW").value,d=$("jrD").value;if(!(w>0)||!d)return;const N={...J,e:[...J.e]};if(jrEdit>=0)N.e[jrEdit]={d,w};else N.e.push({d,w});jrEdit=-1;
   const L=N.sw-[...N.e].sort((a,b)=>a.d<b.d?-1:1).slice(-1)[0].w,ms=[...(N.ms||[])];let say="Saved. Every step counts.";
@@ -2010,7 +2010,6 @@ function renderJr(){jrLinkT();const J=jrGet(),B=$("jrBody");if(!B)return;
  B.querySelectorAll("[data-wdel]").forEach(b=>b.onclick=()=>{const w=[...J.w];w.splice(+b.dataset.wdel,1);jrSet({...J,w})});
  B.querySelectorAll("[data-jdel]").forEach(b=>b.onclick=()=>{const e=[...J.e];e.splice(+b.dataset.jdel,1);jrEdit=-1;jrSet({...J,e})});
  B.querySelectorAll("[data-jed]").forEach(b=>b.onclick=()=>{jrEdit=+b.dataset.jed;renderJr();$("jrAdd").scrollIntoView({block:"center"})});
- $("jrHide").onchange=e=>jrSet({...J,hide:e.target.checked});
  $("jrReset").onclick=()=>{const b=$("jrReset");if(b.dataset.sure){store.set("jr",null);jrEdit=-1;renderJr()}else{b.dataset.sure=1;b.textContent="Tap again to clear everything"}};
 }
 document.querySelectorAll(".kplink").forEach(b=>b.addEventListener("click",()=>{show("me");setTimeout(()=>$("meKeep").scrollIntoView({block:"start"}),60)}));
