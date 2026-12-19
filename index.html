@@ -759,6 +759,7 @@ img.jrli{object-fit:cover;border:3px solid #fff}.jrhero{width:100%;aspect-ratio:
 .tab{position:relative;font-size:10.5px}.tdot{position:absolute;top:4px;left:calc(50% + 10px);width:10px;height:10px;border-radius:50%;background:#E0607A;border:2px solid #fff}.tdot[hidden]{display:none}
 main[hidden]{display:none!important}
 .ltrem small u{font-weight:800;color:var(--pt);text-underline-offset:3px}
+#nWeek b{display:block;font-family:"Playfair Display",serif;font-size:22px;line-height:1.2;color:var(--pt);margin-top:2px}#nWeek span{display:block;font-size:15px;color:var(--mute);margin-top:2px}
 </style>
 </head>
 <body>
@@ -2142,7 +2143,7 @@ function renderNourish(){renderWater();renderNew();
  const wk=Math.min(3,Math.floor((di-1)/7)),W=mi*4+wk;
  const mon=new Date(date);mon.setDate(date.getDate()-((date.getDay()+6)%7));
  if(nDay<0)nDay=(date.getDay()+6)%7;
- $("nWeek").textContent=`Week ${wk+1}: ${M.weeks[wk]} · your menu for this week`;
+ $("nWeek").innerHTML=`<b>Week ${wk+1}: ${esc(M.weeks[wk])}</b><span>Your menu for this week</span>`;
  $("nDays").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>{const dd=new Date(mon);dd.setDate(mon.getDate()+i);return `<button class="day${i===nDay?' on':''}" data-d="${i}" aria-pressed="${i===nDay}">${d}<b>${dd.getDate()}</b></button>`}).join('');
  const base=W*7+nDay,key="nw"+W+"d"+nDay;
  const meal=(lab,sub,arr,mult,k)=>{const off=store.get(key+k,0)%2,r=arr[(base*mult+W+(off?Math.floor(arr.length/2):0))%arr.length];
