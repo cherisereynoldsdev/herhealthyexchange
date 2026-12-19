@@ -875,6 +875,7 @@ main[hidden]{display:none!important}
    <div class="chsub" id="chsub"></div></div>
    <div class="how"><b>How a day counts</b>Complete all three on My Day: <span>Mindset Power</span><span>Today's action</span><span>Fill your cup</span></div>
   </section>
+  <button class="golink" id="golinkC"><span class="gic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><span class="gtx"><b>Take me to Women's Community</b>Check out today's Fun Drop and cheer each other on</span><span class="garr"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
 
   <p class="note">Sample content for the launch preview.</p>
  </main>
@@ -2606,7 +2607,7 @@ $("cmQuick").addEventListener("click",e=>{const b=e.target.closest("[data-qk]");
 const segNudge=()=>{const g=document.querySelector(".seg");if(g)g.classList.toggle("nudge",!store.get("segSeen",false))};
 const show=v=>{if(v==="keep")renderJr();if(v==="nourish")setTimeout(segNudge,0);if(v==="me")renderMe();if(v==="nourish")renderNourish();if(v==="comm")renderComm();["home","grow","keep","nourish","me","comm"].forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.v===v;t.classList.toggle("on",on);on?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current")});$("app").scrollIntoView({block:"start"})};
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{if(t.dataset.v)show(t.dataset.v);else toast(t.textContent.trim()+" is coming soon")}));
-$("golink").addEventListener("click",()=>show("grow"));
+$("golink").addEventListener("click",()=>show("grow"));$("golinkC").addEventListener("click",()=>show("comm"));
 $("ltRem").addEventListener("click",()=>{show("keep");setTimeout(()=>document.querySelector('section[aria-labelledby="lth"]').scrollIntoView({block:"start"}),60)});
 function ltRemind(){const done=store.get("m"+mi+"lts",false);$("ltRem").hidden=done;$("keepDot").hidden=done}
 $("backDay")?.addEventListener("click",()=>{show("home");setTimeout(()=>{const t=$("golink");t.scrollIntoView({block:"center"})},50)});
